@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bun Bun</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Bun Bun">
 <meta name="application-name" content="Bun Bun">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -149,7 +151,8 @@ main{max-width:980px;margin:auto;padding:0 16px 32px}
 .tw{animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.25}}
 header h1{display:flex;align-items:center;gap:8px;color:#fff;-webkit-text-stroke:0;text-shadow:0 3px 0 #2f5fb8,0 6px 14px rgba(0,0,0,.18)}
-header h1 #logo{width:40px;flex:none;display:flex}header h1 #logo svg{width:100%}
+header h1 #logo{width:44px;flex:none;display:flex}header h1 #logo img{width:100%;height:auto;border-radius:12px;box-shadow:0 3px 0 #2f5fb8}
+#heroArt img{display:block;width:100%;max-width:320px;height:auto;margin:auto;border-radius:22%;box-shadow:0 10px 30px rgba(43,33,64,.25)}
 .game{position:relative;overflow:hidden;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%,rgba(0,0,0,.08))!important}
 .game::after{content:"";position:absolute;left:14%;top:6px;width:42%;height:18px;border-radius:99px;background:rgba(255,255,255,.35)}
 .game svg{filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
@@ -189,16 +192,14 @@ html.locked,html.locked body{overscroll-behavior:none}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<radialGradient id="bbFur" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#b9d8ff"/><stop offset=".55" stop-color="#7fb2ff"/><stop offset="1" stop-color="#5a8ff0"/></radialGradient>
-<linearGradient id="bbEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc6ff"/><stop offset="1" stop-color="#5f93f2"/></linearGradient>
-<linearGradient id="bbInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0de"/><stop offset="1" stop-color="#ff9fbd"/></linearGradient>
-<radialGradient id="bbTum" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e8ff"/></radialGradient>
-<radialGradient id="bbCheek"><stop offset="0" stop-color="#ff8fb0" stop-opacity=".75"/><stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/></radialGradient>
-<radialGradient id="bbEye" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#4a3c7a"/><stop offset="1" stop-color="#1d1638"/></radialGradient>
-<linearGradient id="bbBow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7b7f"/><stop offset="1" stop-color="#e8474f"/></linearGradient>
-<radialGradient id="bbNose" cx="40%" cy="30%"><stop offset="0" stop-color="#ffb3c8"/><stop offset="1" stop-color="#ff6f98"/></radialGradient>
-<radialGradient id="fShine" cx="35%" cy="25%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="bbFur" cx="40%" cy="28%" r="78%"><stop offset="0" stop-color="#d4ecff"/><stop offset=".5" stop-color="#9fcdf5"/><stop offset="1" stop-color="#6ea6e2"/></radialGradient>
+<linearGradient id="bbEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8dcfb"/><stop offset="1" stop-color="#78afe8"/></linearGradient>
+<linearGradient id="bbInner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9b9c6"/><stop offset="1" stop-color="#f08ca2"/></linearGradient>
+<radialGradient id="bbTum" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f0fc"/></radialGradient>
+<radialGradient id="bbCheek"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".7"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/></radialGradient>
+<radialGradient id="bbEye" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#7a5fc4"/><stop offset=".55" stop-color="#3d2b78"/><stop offset="1" stop-color="#1e1540"/></radialGradient>
+<linearGradient id="bbBow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7173"/><stop offset="1" stop-color="#e23d45"/></linearGradient>
+<radialGradient id="bbNose" cx="40%" cy="30%"><stop offset="0" stop-color="#ffc2cf"/><stop offset="1" stop-color="#f27896"/></radialGradient><radialGradient id="fShine" cx="35%" cy="25%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <radialGradient id="fShade" cx="50%" cy="20%" r="85%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0b3a" stop-opacity=".28"/></radialGradient></defs></svg>
 <div class="sky" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
 <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
@@ -274,7 +275,7 @@ html.locked,html.locked body{overscroll-behavior:none}
     <ul>
       <li>No ads, no in-app purchases, no links out.</li>
       <li>No accounts and nothing is collected or sent anywhere. Stars and stickers are saved only on this device.</li>
-      <li>Bun Bun reads every question aloud in a warm recorded voice, so pre-readers can play. The voice is stored with the game, so nothing is sent anywhere.</li>
+      <li>Bun Bun reads every question aloud and counts along in a warm recorded voice, so pre-readers can play. The voice is stored with the game, so nothing is sent anywhere.</li>
       <li>Seven games: Letters, Counting, Colors, Shapes, Balloons, Animals and Match. Each is 5 quick questions or 5 pairs. Wrong taps just get a gentle "try again".</li>
     </ul>
     <div class="row"><button class="big alt" id="reset">Reset stars and stickers</button><button class="big" id="grownHome">Back</button></div>
@@ -352,43 +353,43 @@ ${front}
 </svg>`;
 const bunbun=(mood='happy')=>{
  const eyes=mood==='cheer'
-  ?`<path d="M64 124q12-14 24 0M112 124q12-14 24 0" stroke="#2a2148" stroke-width="5.5" fill="none" stroke-linecap="round"/>`
-  :`<g><ellipse cx="76" cy="122" rx="12.5" ry="15" fill="url(#bbEye)"/><ellipse cx="124" cy="122" rx="12.5" ry="15" fill="url(#bbEye)"/>
-<ellipse cx="80" cy="115" rx="5.2" ry="6" fill="#fff"/><ellipse cx="128" cy="115" rx="5.2" ry="6" fill="#fff"/>
-<circle cx="71.5" cy="129" r="2.4" fill="#fff" opacity=".9"/><circle cx="119.5" cy="129" r="2.4" fill="#fff" opacity=".9"/>
-<path d="M68 132q8 5 16 0M116 132q8 5 16 0" stroke="#7d8cff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/></g>`;
+  ?`<path d="M62 118q13-15 26 0M112 118q13-15 26 0" stroke="#2a2148" stroke-width="5.5" fill="none" stroke-linecap="round"/>`
+  :`<g><ellipse cx="75" cy="116" rx="14" ry="16" fill="url(#bbEye)" stroke="#1e1540" stroke-width="1.5"/><ellipse cx="125" cy="116" rx="14" ry="16" fill="url(#bbEye)" stroke="#1e1540" stroke-width="1.5"/>
+<ellipse cx="80" cy="108" rx="5.5" ry="6.2" fill="#fff"/><ellipse cx="130" cy="108" rx="5.5" ry="6.2" fill="#fff"/>
+<circle cx="70" cy="123" r="2.6" fill="#fff" opacity=".9"/><circle cx="120" cy="123" r="2.6" fill="#fff" opacity=".9"/></g>`;
  const mouth=mood==='think'
-  ?`<ellipse cx="100" cy="160" rx="5" ry="6" fill="#7a2f4a"/>`
+  ?`<ellipse cx="100" cy="160" rx="5" ry="6" fill="#8a2f4a"/>`
   :mood==='cheer'
-  ?`<path d="M85 153q15 22 30 0z" fill="#7a2f4a"/><path d="M92 162q8 6 16 0q-2-6-8-6t-8 6z" fill="#ff8fab"/>`
-  :`<path d="M100 151v3" stroke="#3a2a52" stroke-width="3" stroke-linecap="round"/><path d="M88 155q6 9 12 0q6 9 12 0" stroke="#3a2a52" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  ?`<path d="M86 152q14 24 28 0z" fill="#8a2f4a"/><path d="M92 162q8 7 16 0q-3-6-8-6t-8 6z" fill="#ff8fab"/>`
+  :`<path d="M100 146v4" stroke="#3a2a52" stroke-width="3" stroke-linecap="round"/><path d="M88 151q12 18 24 0z" fill="#8a2f4a" stroke="#3a2a52" stroke-width="2" stroke-linejoin="round"/><path d="M93 159q7 6 14 0q-2-5-7-5t-7 5z" fill="#ff8fab"/>`;
+ const pads=(x,y)=>`<ellipse cx="${x}" cy="${y+2}" rx="7" ry="5" fill="#f6a3b6"/><circle cx="${x-7}" cy="${y-5}" r="2.6" fill="#f6a3b6"/><circle cx="${x}" cy="${y-7}" r="2.6" fill="#f6a3b6"/><circle cx="${x+7}" cy="${y-5}" r="2.6" fill="#f6a3b6"/>`;
  return `<svg viewBox="0 0 200 230" role="img" aria-label="Bun Bun the blue bunny">
 <ellipse cx="100" cy="222" rx="60" ry="7" fill="rgba(0,0,0,.13)"/>
-<g stroke="#4f80dd" stroke-opacity=".45" stroke-width="2">
-<path d="M58 86C40 60 38 22 52 10c14-10 30 8 32 40 1 18-2 30-6 38z" fill="url(#bbEar)"/>
-<path d="M118 82c4-26 18-48 38-52 18-4 26 10 16 26-8 14-26 24-40 32z" fill="url(#bbEar)"/>
-<ellipse cx="100" cy="194" rx="50" ry="31" fill="url(#bbFur)"/>
-<ellipse cx="57" cy="188" rx="13" ry="17" fill="url(#bbFur)" transform="rotate(25 57 188)"/>
-<ellipse cx="143" cy="188" rx="13" ry="17" fill="url(#bbFur)" transform="rotate(-25 143 188)"/>
-<ellipse cx="72" cy="214" rx="19" ry="11" fill="#9cc6ff"/><ellipse cx="128" cy="214" rx="19" ry="11" fill="#9cc6ff"/>
-<circle cx="100" cy="128" r="66" fill="url(#bbFur)"/>
+<g stroke="#4f86c8" stroke-width="2.2">
+<path d="M70 74C52 50 46 14 60 6c14-6 28 22 28 52 0 10-2 18-5 22z" fill="url(#bbEar)"/>
+<path d="M130 74c18-24 24-60 10-68-14-6-28 22-28 52 0 10 2 18 5 22z" fill="url(#bbEar)"/>
+<ellipse cx="100" cy="194" rx="48" ry="30" fill="url(#bbFur)"/>
+<ellipse cx="58" cy="186" rx="12" ry="17" fill="url(#bbFur)" transform="rotate(28 58 186)"/>
+<ellipse cx="142" cy="186" rx="12" ry="17" fill="url(#bbFur)" transform="rotate(-28 142 186)"/>
+<ellipse cx="72" cy="213" rx="19" ry="12" fill="url(#bbFur)"/><ellipse cx="128" cy="213" rx="19" ry="12" fill="url(#bbFur)"/>
+<ellipse cx="100" cy="122" rx="64" ry="60" fill="url(#bbFur)"/>
 </g>
-<path d="M62 80C50 58 50 30 58 22c8-6 17 10 18 32 1 12-1 20-4 26z" fill="url(#bbInner)"/>
-<path d="M126 78c4-18 14-34 28-38 10-3 14 6 8 16-6 9-20 17-36 22z" fill="url(#bbInner)"/>
-<ellipse cx="72" cy="216" rx="8" ry="5" fill="#ffc2d4"/><ellipse cx="128" cy="216" rx="8" ry="5" fill="#ffc2d4"/>
-<ellipse cx="100" cy="198" rx="28" ry="20" fill="url(#bbTum)"/>
-<ellipse cx="78" cy="88" rx="22" ry="12" fill="#fff" opacity=".28" transform="rotate(-28 78 88)"/>
-<path d="M84 104q-8-6-16-2M116 104q8-6 16-2" stroke="#4f80dd" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+<path d="M70 66C58 48 56 22 63 16c8-5 18 18 18 40 0 6-1 10-3 13z" fill="url(#bbInner)"/>
+<path d="M130 66c12-18 14-44 7-50-8-5-18 18-18 40 0 6 1 10 3 13z" fill="url(#bbInner)"/>
+${pads(72,215)}${pads(128,215)}
+<ellipse cx="100" cy="198" rx="27" ry="20" fill="url(#bbTum)"/>
+<ellipse cx="80" cy="80" rx="20" ry="10" fill="#fff" opacity=".35" transform="rotate(-25 80 80)"/>
+<path d="M66 94q8-5 15-1M119 93q7-4 15 1" stroke="#4f86c8" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".75"/>
+<path d="M58 160c0-26 20-30 42-30s42 4 42 30c0 16-20 22-42 22s-42-6-42-22z" fill="url(#bbTum)"/>
 ${eyes}
-<ellipse cx="100" cy="152" rx="27" ry="18" fill="#eef5ff"/>
-<circle cx="56" cy="146" r="14" fill="url(#bbCheek)"/><circle cx="144" cy="146" r="14" fill="url(#bbCheek)"/>
-<path d="M93 142q7-5 14 0q-1 7-7 9q-6-2-7-9z" fill="url(#bbNose)"/><ellipse cx="97" cy="143" rx="2.5" ry="1.4" fill="#fff" opacity=".8"/>
+<ellipse cx="56" cy="140" rx="13" ry="9" fill="url(#bbCheek)"/><ellipse cx="144" cy="140" rx="13" ry="9" fill="url(#bbCheek)"/>
+<path d="M93 138q7-5 14 0q-1 7-7 9q-6-2-7-9z" fill="url(#bbNose)"/><ellipse cx="97" cy="139" rx="2.5" ry="1.4" fill="#fff" opacity=".8"/>
 ${mouth}
-<g transform="translate(100 187) scale(.86)">
+<g transform="translate(100 186) scale(.86)">
 <path d="M0 0C-8-10-26-18-30-8c-3 8-2 18 4 22C-18 18-6 8 0 0z" fill="url(#bbBow)"/>
 <path d="M0 0C8-10 26-18 30-8c3 8 2 18-4 22C18 18 6 8 0 0z" fill="url(#bbBow)"/>
 <path d="M-24-4q8 2 14 8M24-4q-8 2-14 8" stroke="#c9333c" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
-<path d="M-4 4l-6 16 6-3 4 5zM4 4l6 16-6-3-4 5z" fill="#e8474f"/>
+<path d="M-4 4l-6 16 6-3 4 5zM4 4l6 16-6-3-4 5z" fill="#e23d45"/>
 <ellipse cx="0" cy="1" rx="7.5" ry="7" fill="#ff6a70"/><ellipse cx="-2" cy="-1.5" rx="3" ry="2" fill="#fff" opacity=".5"/>
 </g>
 </svg>`};
@@ -400,8 +401,8 @@ const friends=[
  {id:'colors',name:'Zuzu',c:'#a66bf0',acc:`<path d="M70 44q-14-22-2-36M130 44q14-22 2-36" stroke="#a66bf0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="68" cy="8" r="9" fill="#ff6fb5"/><circle cx="132" cy="8" r="9" fill="#ffd23f"/>`,
   front:`<path d="M60 70q8-8 16 0M124 70q8-8 16 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>`},
  {id:'shapes',name:'Tock',c:'#ffa53a',acc:'',front:`<g><path d="M66 46h68l-6-36H72z" fill="#3a2f5c"/><rect x="58" y="42" width="84" height="10" rx="5" fill="#3a2f5c"/><rect x="72" y="32" width="56" height="7" fill="#ff5a5f"/></g><circle cx="80" cy="107" r="20" fill="none" stroke="#3a2f5c" stroke-width="3.5"/><circle cx="124" cy="107" r="20" fill="none" stroke="#3a2f5c" stroke-width="3.5"/><path d="M99 104h6" stroke="#3a2f5c" stroke-width="3.5"/>`},
- {id:'balloons',name:'Puff',c:'#ff7fc0',noVoice:true,acc:`<path d="M150 40q8 20-6 40" stroke="#2a2148" stroke-width="2" fill="none"/><ellipse cx="150" cy="22" rx="14" ry="18" fill="#ffc61a"/><ellipse cx="145" cy="15" rx="4" ry="6" fill="#fff" opacity=".6"/>`,front:`<path d="M74 44q10-14 26-10q16-4 26 10q-14-6-26-2q-12-4-26 2z" fill="#ff5aa8"/>`},
- {id:'memory',name:'Sprout',c:'#5cc96b',noVoice:true,acc:`<path d="M100 34q-2-16 6-24" stroke="#3f9a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104 16q16-12 30-2-14 14-30 2zM102 20q-16-14-28-4 12 14 28 4z" fill="#8fe07a"/>`},
+ {id:'balloons',name:'Puff',c:'#ff7fc0',acc:`<path d="M150 40q8 20-6 40" stroke="#2a2148" stroke-width="2" fill="none"/><ellipse cx="150" cy="22" rx="14" ry="18" fill="#ffc61a"/><ellipse cx="145" cy="15" rx="4" ry="6" fill="#fff" opacity=".6"/>`,front:`<path d="M74 44q10-14 26-10q16-4 26 10q-14-6-26-2q-12-4-26 2z" fill="#ff5aa8"/>`},
+ {id:'memory',name:'Sprout',c:'#5cc96b',acc:`<path d="M100 34q-2-16 6-24" stroke="#3f9a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104 16q16-12 30-2-14 14-30 2zM102 20q-16-14-28-4 12 14 28 4z" fill="#8fe07a"/>`},
  {id:'animals',name:'Bloop',c:'#2ec4b6',acc:`<path d="M44 74Q10 56 14 92q18 4 34-6zM156 74q34-18 30 18-18 4-34-6z" fill="#27a89c"/><path d="M100 34q-6-20 6-28 4 14-6 28z" fill="#27a89c"/>`,
   mouth:`<ellipse cx="100" cy="137" rx="9" ry="7" fill="#7a2f4a"/>`}
 ];
@@ -479,7 +480,7 @@ const GAMES=[
  {id:'animals',title:'Animals',sub:'Who says that?',color:'#2ec4b6',icon:'<svg viewBox="0 0 100 100"><ellipse cx="22" cy="34" rx="14" ry="8" fill="#fff" transform="rotate(-20 22 34)"/><ellipse cx="78" cy="34" rx="14" ry="8" fill="#fff" transform="rotate(20 78 34)"/><path d="M30 22q-4-12 4-14M70 22q4-12-4-14" stroke="#ffe7a8" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="30" ry="32" fill="#fff"/><path d="M28 30q10 4 8 18-10-4-8-18z" fill="#3a2f5c"/><circle cx="40" cy="46" r="5" fill="#2a2148"/><circle cx="60" cy="46" r="5" fill="#2a2148"/><ellipse cx="50" cy="70" rx="22" ry="14" fill="#ffb8cc"/><ellipse cx="42" cy="70" rx="3.5" ry="4.5" fill="#c46a86"/><ellipse cx="58" cy="70" rx="3.5" ry="4.5" fill="#c46a86"/></svg>',
   make(){const a=pickW(ANIMALS,x=>x[0]);return{cat:'animals',item:a[2],text:`Who says <b>"${a[2]}"</b>?`,show:'',ans:a[0],opts:shuffle([a,...others(ANIMALS,a)]).map(x=>[x[0],animalSvg(x[0])])}}},
  {id:'memory',title:'Match',sub:'Find the pairs',color:'#5cc96b',kind:'memory',icon:memoryIcon,
-  make(){const picks=shuffle(ANIMALS).slice(0,ROUNDS).map(a=>a[0]);return{kind:'memory',cat:null,item:null,text:'Find the matching pairs!',show:'',ans:null,cards:shuffle([...picks,...picks]).map(k=>({k,up:false,done:false}))}}}
+  make(){const picks=shuffle(ANIMALS).slice(0,ROUNDS).map(a=>a[0]);return{kind:'memory',cat:'match',item:null,text:'Find the matching pairs!',show:'',ans:null,cards:shuffle([...picks,...picks]).map(k=>({k,up:false,done:false}))}}}
 ];
 
 // ---------- state ----------
@@ -497,7 +498,7 @@ const tone=(f,t=.12,d=0)=>{if(!save.sound)return;try{ac=ac||new (window.AudioCon
 const yay=()=>{tone(660,.12);tone(880,.12,.1);tone(1100,.2,.2)};
 const nope=()=>tone(240,.18);
 // Bun Bun's voice: several recorded ways to say every line, played from this page's own files
-const VT={"letters": ["Find the letter {L}! {L} is for {W}.", "Can you spot the letter {L}? Like in {W}!", "Where is {L}? {L}, like {W}.", "Let's look for the letter {L}. {L} is for {W}!", "Tap the letter {L}. {W} starts with {L}!"], "count": ["How many can you count?", "Let's count them together! How many are there?", "Count with me! How many do you see?", "Ooh, how many are there?", "Can you count them all? How many?"], "colors": ["Tap the {X} one.", "Which one is {X}?", "Can you find {X}?", "Where's the {X} one?", "Ooh, find the color {X}!"], "shapes": ["Find the {X}.", "Which one is the {X}?", "Can you spot the {X}?", "Where's the {X} hiding?", "Tap the {X}, please!"], "animals": ["Who says {X}?", "{X}! Which animal says that?", "Listen! {X}! Who makes that sound?", "Which friend goes {X}?", "Hmm, who says {X}?"], "praise": ["Yay!", "Great job!", "You got it!", "Super!", "Woo hoo!", "Amazing!", "That's right!", "You're so smart!", "High five!"], "oops": ["Oops! Try again.", "Almost! Try another one.", "Hmm, not that one. Try again!", "Good try! Let's try again.", "Oh, so close! Try again."], "winNew": ["You did it! You won a new sticker. Say hi to {X}!", "Hooray! {X} is your new sticker friend!", "Wow, you won! Meet your new friend, {X}!", "Yippee! {X} wants to join your sticker book!", "You did it! Here comes {X}, your brand new sticker!"], "winOld": ["You did it! {X} is so proud of you!", "Great playing! {X} is cheering for you!", "Hooray! {X} says you're a superstar!", "Woo hoo! {X} loves playing with you!", "You did it again! {X} is doing a happy dance!"], "hi": ["Hi! I'm Bun Bun. Let's play and learn!", "Hello, friend! Pick a game to play!", "Yay, you're here! What should we play?", "Hi hi! Want to play with me?", "Hello! I love learning with you!"], "book": ["Here are your stickers.", "Look at all your sticker friends!", "Ooh, let's see your stickers!", "Here's your sticker book!", "Look who you've met so far!"], "allDone": ["Wow! You found all of Bun Bun's friends!", "You collected every sticker! Hooray!", "All my friends are here! You're amazing!"]};
+const VT={"letters": ["Find the letter {L}! {L} is for {W}.", "Can you spot the letter {L}? Like in {W}!", "Where is {L}? {L}, like {W}.", "Let's look for the letter {L}. {L} is for {W}!", "Tap the letter {L}. {W} starts with {L}!"], "count": ["How many can you count?", "Let's count them together! How many are there?", "Count with me! How many do you see?", "Ooh, how many are there?", "Can you count them all? How many?"], "colors": ["Tap the {X} one.", "Which one is {X}?", "Can you find {X}?", "Where's the {X} one?", "Ooh, find the color {X}!"], "shapes": ["Find the {X}.", "Which one is the {X}?", "Can you spot the {X}?", "Where's the {X} hiding?", "Tap the {X}, please!"], "animals": ["Who says {X}?", "{X}! Which animal says that?", "Listen! {X}! Who makes that sound?", "Which friend goes {X}?", "Hmm, who says {X}?"], "praise": ["Yay!", "Great job!", "You got it!", "Super!", "Woo hoo!", "Amazing!", "That's right!", "You're so smart!", "High five!"], "oops": ["Oops! Try again.", "Almost! Try another one.", "Hmm, not that one. Try again!", "Good try! Let's try again.", "Oh, so close! Try again."], "winNew": ["You did it! You won a new sticker. Say hi to {X}!", "Hooray! {X} is your new sticker friend!", "Wow, you won! Meet your new friend, {X}!", "Yippee! {X} wants to join your sticker book!", "You did it! Here comes {X}, your brand new sticker!"], "winOld": ["You did it! {X} is so proud of you!", "Great playing! {X} is cheering for you!", "Hooray! {X} says you're a superstar!", "Woo hoo! {X} loves playing with you!", "You did it again! {X} is doing a happy dance!"], "hi": ["Hi! I'm Bun Bun. Let's play and learn!", "Hello, friend! Pick a game to play!", "Yay, you're here! What should we play?", "Hi hi! Want to play with me?", "Hello! I love learning with you!"], "book": ["Here are your stickers.", "Look at all your sticker friends!", "Ooh, let's see your stickers!", "Here's your sticker book!", "Look who you've met so far!"], "match": ["Find the matching pairs!", "Can you find two that match?", "Let's play match! Find the pairs.", "Flip the cards and find the twins!", "Ooh, find the animals that match!"], "allDone": ["Wow! You found all of Bun Bun's friends!", "You collected every sticker! Hooray!", "All my friends are here! You're amazing!"]};
 const last={};
 const slug=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const choose=cat=>{const n=VT[cat].length;let i;do i=Math.floor(Math.random()*n);while(n>1&&i===last[cat]);return last[cat]=i};
@@ -511,7 +512,7 @@ const speakFallback=t=>{if(!window.speechSynthesis)return;try{speechSynthesis.ca
 const voice=(cat,item=null,i=choose(cat))=>{
   if(!save.sound||!VT[cat])return i;
   const text=VT[cat][i].replace(/\{L\}/g,item).replace(/\{W\}/g,WORDS[item]||'').replace(/\{X\}/g,item??'');
-  try{player.pause();player.src=`audio/${cat}-${i}${item!=null?'-'+slug(item):''}.mp3`;player.currentTime=0;player.play().catch(()=>speakFallback(text))}catch(e){speakFallback(text)}
+  try{player.pause();player.src=`audio/${cat}-${i}${item!=null?'-'+slug(item):''}.mp3`;player.currentTime=0;player.play().catch(()=>{})}catch(e){}
   return i};
 
 // ---------- screens ----------
@@ -519,8 +520,8 @@ const screens=['home','play','win','book','grown'];
 const go=s=>{screens.forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0)};
 const paintTop=()=>{$('stars').textContent=save.stars;$('soundBtn').textContent=save.sound?'Sound on':'Sound off'};
 
-$('heroArt').innerHTML=bunbun();
-$('logo').innerHTML=bunbun();
+$('heroArt').innerHTML='<img src="logo.jpg" alt="Bun-Bun, a blue bunny waving over an open book" width="768" height="768">';
+$('logo').innerHTML='<img src="favicon.png" alt="" width="64" height="64">';
 $('askArt').innerHTML=bunbun();
 $('games').innerHTML=GAMES.map(g=>`<button class="game" style="background:${g.color}" data-g="${g.id}">${g.icon}${g.title}<span>${g.sub}${save.stickers.includes(g.id)?' · sticker won':''}</span></button>`).join('');
 
@@ -558,7 +559,7 @@ const ask=()=>{
 };
 // tap-to-count
 $('show').addEventListener('click',e=>{const b=e.target.closest('.cnt');if(!b||b.classList.contains('counted'))return;
-  const n=$('show').querySelectorAll('.cnt.counted').length+1;b.classList.add('counted');b.querySelector('b').textContent=n;tone(392*Math.pow(2,(n-1)/12*2),.14)});
+  const n=$('show').querySelectorAll('.cnt.counted').length+1;b.classList.add('counted');b.querySelector('b').textContent=n;if(save.sound&&n<=10){try{player.pause();player.src=`audio/num-${n}.mp3`;player.currentTime=0;player.play().catch(()=>{})}catch(e){}}else tone(392*Math.pow(2,(n-1)/12*2),.14)});
 // ---------- memory match ----------
 const BACK=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#fff" opacity=".22"/><path d="M50 30l5.8 12.2 13.2 1.6-9.8 9.2 2.6 13.2L50 59.6l-11.8 6.6 2.6-13.2-9.8-9.2 13.2-1.6z" fill="#fff" opacity=".9"/></svg>`;
 const drawBoard=()=>{$('board').innerHTML=cur.q.cards.map((c,i)=>`<button class="card3 ${c.up||c.done?'up':''} ${c.done?'done':''}" data-i="${i}" aria-label="${c.up||c.done?c.k:'hidden card'}"><span class="face back">${BACK}</span><span class="face front">${animalSvg(c.k)}</span></button>`).join('')};
@@ -662,7 +663,7 @@ const paintProg=()=>{const w=save.wins||{},sk=save.skill||{};
   weak.sort((a,b)=>b[2]-a[2]);
   $('practice').textContent=weak.length?'Worth practicing: '+weak.slice(0,5).map(([t,k])=>`${k} (${t})`).join(', ')+'.':'Nothing to practice yet. Missed answers will show up here.'};
 // ---------- lock mode ----------
-const VERSION='Update 10';
+const VERSION='Update 10.1';
 $('ver').textContent=VERSION;
 $('resumeArt').innerHTML=bunbun();
 let toastT;
