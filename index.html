@@ -275,10 +275,20 @@ html.locked,html.locked body{overscroll-behavior:none}
     <ul>
       <li>No ads, no in-app purchases, no links out.</li>
       <li>No accounts and nothing is collected or sent anywhere. Stars and stickers are saved only on this device.</li>
-      <li>Bun Bun reads every question aloud and counts along in a warm recorded voice, so pre-readers can play. The voice is stored with the game, so nothing is sent anywhere.</li>
+      <li>Bun Bun reads every question aloud and counts along, in a warm recorded voice or your phone's most natural voice (choose below), so pre-readers can play. The voice is stored with the game, so nothing is sent anywhere.</li>
       <li>Seven games: Letters, Counting, Colors, Shapes, Balloons, Animals and Match. Each is 5 quick questions or 5 pairs. Wrong taps just get a gentle "try again".</li>
     </ul>
     <div class="row"><button class="big alt" id="reset">Reset stars and stickers</button><button class="big" id="grownHome">Back</button></div>
+  </div>
+  <div class="card" id="voiceCard">
+    <h3>Bun Bun's voice</h3>
+    <p>Pick the voice that sounds best on this phone. "Phone voice" uses the most natural voice your phone has.</p>
+    <div class="row" style="margin-top:8px" role="radiogroup" aria-label="Bun Bun's voice">
+      <button class="big alt" id="vRec" role="radio">Recorded voice</button>
+      <button class="big alt" id="vPhone" role="radio">Phone voice</button>
+      <button class="big" id="vTry">Hear it</button>
+    </div>
+    <p id="vNote" style="margin-top:10px;font-size:15px"></p>
   </div>
   <div class="card" id="progCard">
     <h3>Progress</h3>
@@ -506,13 +516,20 @@ const player=new Audio();player.preload='auto';
 let unlocked=false;
 addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{player.muted=true;player.src='audio/praise-0.mp3';player.play().then(()=>{player.pause();player.muted=false}).catch(()=>{player.muted=false})}catch(e){}},{capture:true,once:true});
 // fallback only, if a clip can't play: a plain, friendly built-in voice (never novelty voices)
-const GOOD=/^(samantha|ava|allison|susan|zoe|karen|moira|tessa|serena|nicky|google us english|microsoft (aria|jenny|ana|zira))/i;
-const fallbackVoice=()=>{try{return speechSynthesis.getVoices().find(v=>GOOD.test(v.name)&&/^en/i.test(v.lang))||null}catch(e){return null}};
-const speakFallback=t=>{if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=fallbackVoice();if(v)u.voice=v;u.lang='en-US';u.rate=.95;u.pitch=1;speechSynthesis.speak(u)}catch(e){}};
+// Phone voice: the most natural voice on this device (Premium/Enhanced/Siri first). Never a novelty voice.
+const GOOD=/^(samantha|ava|allison|susan|zoe|karen|moira|tessa|serena|nicky|evan|nathan|joelle|noelle|google us english|microsoft (aria|jenny|ana|zira|guy))/i;
+const BAD=/(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley)/i;
+const vScore=v=>{const n=v.name+' '+(v.voiceURI||'');let sc=0;if(/premium/i.test(n))sc+=60;if(/enhanced|neural|natural/i.test(n))sc+=40;if(/siri/i.test(n))sc+=35;if(GOOD.test(v.name))sc+=20;if(/en[-_]US/i.test(v.lang))sc+=5;return sc};
+let bestV=null;
+const findVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!BAD.test(v.name));vs.sort((a,b)=>vScore(b)-vScore(a));bestV=vs.find(v=>vScore(v)>=20)||null}catch(e){bestV=null}return bestV};
+try{findVoice();speechSynthesis.addEventListener?.('voiceschanged',()=>{findVoice();paintVoice?.()})}catch(e){}
+const speakPhone=t=>{if(!window.speechSynthesis)return false;const v=bestV||findVoice();if(!v)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=v;u.lang=v.lang;u.rate=.95;u.pitch=1.05;speechSynthesis.speak(u);return true}catch(e){return false}};
+const lineText=(cat,item,i)=>VT[cat][i].replace(/\{L\}/g,item).replace(/\{W\}/g,WORDS[item]||'').replace(/\{X\}/g,item??'');
+const playClip=(src,text)=>{if(save.voice==='phone'&&speakPhone(text))return;try{window.speechSynthesis?.cancel()}catch(e){}
+  try{player.pause();player.src=src;player.currentTime=0;player.play().catch(()=>speakPhone(text))}catch(e){speakPhone(text)}};
 const voice=(cat,item=null,i=choose(cat))=>{
   if(!save.sound||!VT[cat])return i;
-  const text=VT[cat][i].replace(/\{L\}/g,item).replace(/\{W\}/g,WORDS[item]||'').replace(/\{X\}/g,item??'');
-  try{player.pause();player.src=`audio/${cat}-${i}${item!=null?'-'+slug(item):''}.mp3`;player.currentTime=0;player.play().catch(()=>{})}catch(e){}
+  playClip(`audio/${cat}-${i}${item!=null?'-'+slug(item):''}.mp3`,lineText(cat,item,i));
   return i};
 
 // ---------- screens ----------
@@ -559,7 +576,7 @@ const ask=()=>{
 };
 // tap-to-count
 $('show').addEventListener('click',e=>{const b=e.target.closest('.cnt');if(!b||b.classList.contains('counted'))return;
-  const n=$('show').querySelectorAll('.cnt.counted').length+1;b.classList.add('counted');b.querySelector('b').textContent=n;if(save.sound&&n<=10){try{player.pause();player.src=`audio/num-${n}.mp3`;player.currentTime=0;player.play().catch(()=>{})}catch(e){}}else tone(392*Math.pow(2,(n-1)/12*2),.14)});
+  const n=$('show').querySelectorAll('.cnt.counted').length+1;b.classList.add('counted');b.querySelector('b').textContent=n;if(save.sound&&n<=10){playClip(`audio/num-${n}.mp3`,String(n))}else tone(392*Math.pow(2,(n-1)/12*2),.14)});
 // ---------- memory match ----------
 const BACK=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#fff" opacity=".22"/><path d="M50 30l5.8 12.2 13.2 1.6-9.8 9.2 2.6 13.2L50 59.6l-11.8 6.6 2.6-13.2-9.8-9.2 13.2-1.6z" fill="#fff" opacity=".9"/></svg>`;
 const drawBoard=()=>{$('board').innerHTML=cur.q.cards.map((c,i)=>`<button class="card3 ${c.up||c.done?'up':''} ${c.done?'done':''}" data-i="${i}" aria-label="${c.up||c.done?c.k:'hidden card'}"><span class="face back">${BACK}</span><span class="face front">${animalSvg(c.k)}</span></button>`).join('')};
@@ -643,19 +660,29 @@ $('back').onclick=()=>{stopField();cur=null;try{player.pause()}catch(e){}go('hom
 $('again').onclick=()=>{if(cur?.q?.cat)voice(cur.q.cat,cur.q.item,cur.q.v);else if(cur){const a=$('askArt');a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop')}};
 $('winHome').onclick=$('bookHome').onclick=$('grownHome').onclick=()=>go('home');
 $('winBook').onclick=$('bookBtn').onclick=showBook;
-$('soundBtn').onclick=()=>{save.sound=!save.sound;if(!save.sound){window.speechSynthesis?.cancel();try{player.pause()}catch(e){}}store();paintTop()};
+$('soundBtn').onclick=()=>{save.sound=!save.sound;if(!save.sound){try{window.speechSynthesis?.cancel()}catch(e){};try{player.pause()}catch(e){}}store();paintTop()};
 $('reset').onclick=()=>{save.stars=0;save.stickers=[];save.wins={};save.skill={};paintProg();store();paintTop();renderGames();$('reset').textContent='All reset'};
 
 // grown-up gate: press and hold 2 seconds
 {const b=$('grownBtn'),bar=b.querySelector('b');let t0,raf;
  const stop=()=>{cancelAnimationFrame(raf);bar.style.width='0'};
- const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2000);bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(tick);else{stop();const open=()=>{$('reset').textContent='Reset stars and stickers';paintLock();paintProg();go('grown')};save.locked?openPad('unlock',open):open()}};
+ const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2000);bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(tick);else{stop();const open=()=>{$('reset').textContent='Reset stars and stickers';paintLock();paintProg();paintVoice();go('grown')};save.locked?openPad('unlock',open):open()}};
  b.addEventListener('pointerdown',e=>{e.preventDefault();t0=performance.now();tick()});
  ['pointerup','pointerleave','pointercancel'].forEach(x=>b.addEventListener(x,stop));
  b.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){t0=performance.now();tick()}});
  b.addEventListener('keyup',stop);
  b.addEventListener('contextmenu',e=>e.preventDefault());}
 
+// ---------- voice choice ----------
+const paintVoice=()=>{const ph=save.voice==='phone';
+  $('vRec').className='big '+(ph?'alt':'');$('vPhone').className='big '+(ph?'':'alt');
+  $('vRec').setAttribute('aria-checked',!ph);$('vPhone').setAttribute('aria-checked',ph);
+  const v=bestV||findVoice();
+  $('vNote').textContent=v?`Phone voice found: ${v.name}.`+(/premium|enhanced|siri/i.test(v.name+' '+(v.voiceURI||''))?'':' For the most natural sound on iPhone, open Settings, Accessibility, Spoken Content, Voices, English, and download a voice marked Premium or Enhanced, like Ava or Zoe.')
+   :'No natural phone voice found, so Bun Bun uses the recorded voice. On iPhone you can add one in Settings, Accessibility, Spoken Content, Voices, English, then download a voice marked Premium or Enhanced, like Ava or Zoe.'};
+$('vRec').onclick=()=>{save.voice='recorded';store();paintVoice();voice('hi')};
+$('vPhone').onclick=()=>{save.voice='phone';store();paintVoice();voice('hi')};
+$('vTry').onclick=()=>voice('hi');
 // ---------- progress for grown-ups ----------
 const paintProg=()=>{const w=save.wins||{},sk=save.skill||{};
   $('prog').innerHTML=GAMES.map(g=>{const n=w[g.id]||0;return`<div><b>${g.title}</b><span><i style="width:${Math.min(100,n/3*100)}%"></i></span><small>${n?`won ${n} time${n>1?'s':''}`:'not won yet'}</small></div>`}).join('');
@@ -663,7 +690,7 @@ const paintProg=()=>{const w=save.wins||{},sk=save.skill||{};
   weak.sort((a,b)=>b[2]-a[2]);
   $('practice').textContent=weak.length?'Worth practicing: '+weak.slice(0,5).map(([t,k])=>`${k} (${t})`).join(', ')+'.':'Nothing to practice yet. Missed answers will show up here.'};
 // ---------- lock mode ----------
-const VERSION='Update 10.1';
+const VERSION='Update 10.2';
 $('ver').textContent=VERSION;
 $('resumeArt').innerHTML=bunbun();
 let toastT;
