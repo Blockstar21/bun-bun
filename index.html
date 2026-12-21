@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bun Bun</title>
+<meta name="apple-mobile-web-app-title" content="Bun Bun">
+<meta name="application-name" content="Bun Bun">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="Bun Bun is a play-and-learn game for young children with five short mini-games: letters, counting, colors, shapes and animals. A blue stuffed bunny mascot named Bun Bun reads each question aloud, and kids tap big buttons to answer and win stickers of Bun Bun's friends for a sticker book. Bright sunny design, no ads, no accounts, nothing collected.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1a3a);--card:light-dark(#fff8e1,#2c2856);--ink:light-dark(#2b2140,#fff5d6);--teal:#17a398;--coral:#ff5a5f;--sky:#3fa7ff;--soft:light-dark(#ffe58a,#3a3570)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:980px;margin:auto}
+header h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;flex:1}
+.pill{background:var(--card);border-radius:999px;padding:6px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+main{max-width:980px;margin:auto;padding:0 16px 32px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;margin:8px 0 20px}
+.hero svg{width:100%;max-width:300px;justify-self:center}
+.bubble{background:var(--card);border-radius:28px;padding:18px 22px;font-size:24px;font-weight:700;position:relative}
+.bubble small{display:block;font-size:17px;font-weight:500;opacity:.8}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.game{border-radius:28px;padding:16px 12px 12px;color:#fff;font-size:24px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .12s}
+.game:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.game svg{width:84px;height:84px}
+.game span{font-size:15px;font-weight:600;opacity:.95}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.big{background:var(--teal);color:#fff;border-radius:999px;padding:10px 24px;font-size:22px;font-weight:800;min-height:56px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.big.alt{background:var(--card);color:var(--ink)}
+#play{display:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--card)}
+.dots i.on{background:var(--teal)}
+.ask{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ask svg{width:96px;flex:none}
+.ask .bubble{flex:1;font-size:28px}
+.show{background:var(--card);border-radius:28px;min-height:120px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:14px;margin-bottom:14px;font-size:44px}
+.show:empty{display:none}
+.show svg{width:52px;height:52px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{background:var(--card);border-radius:28px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(48px,14vw,96px);font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .12s}
+.opt svg{width:70%;height:70%}
+.opt.good{background:var(--teal);color:#fff;animation:pop .4s}
+.opt.bad{animation:shake .4s;opacity:.45}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+#win,#book,#grown{display:none;text-align:center}
+#win svg.sticker{width:180px;animation:pop .6s}
+#win h2,#book h2,#grown h2{font-size:40px;line-height:1.05;margin:10px 0}
+.stickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:14px}
+.st{background:var(--card);border-radius:24px;padding:12px;font-weight:700}
+.st svg{width:100%;max-width:110px}
+.st.locked svg{filter:grayscale(1) brightness(.6);opacity:.35}
+#grown .card{background:var(--card);border-radius:24px;padding:20px;text-align:left;max-width:640px;margin:auto;font-size:17px}
+#grown li{margin:6px 0}
+.hold{position:relative;overflow:hidden}
+.hold b{position:absolute;inset:0 auto 0 0;width:0;background:rgba(23,163,152,.35)}
+html.locked,html.locked body{overscroll-behavior:none}
+.lockbadge{display:none}html.locked .lockbadge{display:inline-flex}
+.lockbadge svg{width:20px;height:20px}
+.modal{position:fixed;inset:0;background:rgba(20,16,40,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.pad{background:var(--card);border-radius:28px;padding:20px;width:min(360px,100%);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.pad h3{margin:0;font-size:26px;line-height:1.1}
+.pad p{margin:4px 0 0;font-size:16px;opacity:.85}
+.pins{display:flex;gap:16px;justify-content:center;margin:14px 0 16px;min-height:22px}
+.pins i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);opacity:.55}
+.pins i.on{background:var(--ink);opacity:1}
+.pins b{font-size:30px;line-height:22px;min-width:60px}
+.pins.bad{animation:shake .4s}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.keys button{background:var(--soft);border-radius:20px;min-height:58px;font-size:28px;font-weight:800}
+.keys button.sm{font-size:17px;font-weight:700}
+.keys button.ok{grid-column:1/-1;background:var(--teal);color:#fff;font-size:20px}
+.link{background:none;text-decoration:underline;font-size:15px;opacity:.85;margin-top:10px;min-height:44px;padding:0 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);color:var(--ink);padding:10px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+#resume .pad{max-width:420px}
+#resume svg{width:150px}
+#grown .card+.card{margin-top:16px}
+#grown h3{margin:0 0 6px;font-size:24px}
+#grown details{margin-top:12px;background:var(--soft);border-radius:18px;padding:10px 14px}
+#grown summary{font-weight:700;cursor:pointer;min-height:32px}
+#grown ol{padding-left:22px;margin:6px 0}
+.ver{text-align:center;font-size:13px;opacity:.6;margin-top:14px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-width:190px}header h1{font-size:30px}.ask svg{width:70px}.ask .bubble{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bun Bun</h1>
+  <span class="pill" aria-label="stars"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#ff9f1c" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="stars">0</span></span>
+  <button class="pill lockbadge" id="lockBadge" aria-label="Locked. Grown-ups tap to unlock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#ff9f1c"/><path d="M8 10V7a4 4 0 018 0v3" stroke="#ff9f1c" stroke-width="2.6" fill="none"/><circle cx="12" cy="15.5" r="1.8" fill="#fff"/></svg>Locked</button>
+  <button class="pill" id="soundBtn" aria-label="Sound on or off">Sound on</button>
+</header>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="bob" id="heroArt"></div>
+    <div>
+      <div class="bubble">Hi! I'm Bun Bun. Let's play and learn!<small>Tap me to hear me say hi! Pick a game. Win all five to meet my friends and fill your sticker book.</small></div>
+      <div class="row">
+        <button class="big alt" id="bookBtn">My stickers</button>
+        <button class="big alt hold" id="grownBtn"><b></b>For grown-ups (hold)</button>
+      </div>
+    </div>
+  </div>
+  <div class="games" id="games"></div>
+</section>
+
+<section id="play">
+  <div class="top">
+    <button class="big alt" id="back" aria-label="Back home">Home</button>
+    <div class="dots" id="dots"></div>
+    <button class="big alt" id="again" aria-label="Say it again">Again</button>
+  </div>
+  <div class="ask"><div id="askArt"></div><div class="bubble" id="q"></div></div>
+  <div class="show" id="show"></div>
+  <div class="opts" id="opts"></div>
+</section>
+
+<section id="win">
+  <h2>You did it!</h2>
+  <div id="winArt"></div>
+  <p id="winTxt" style="font-size:22px;font-weight:700"></p>
+  <div class="row" style="justify-content:center">
+    <button class="big" id="winHome">Play more</button>
+    <button class="big alt" id="winBook">My stickers</button>
+  </div>
+</section>
+
+<section id="book">
+  <h2>My sticker book</h2>
+  <div class="stickers" id="stickers"></div>
+  <div class="row" style="justify-content:center"><button class="big" id="bookHome">Back to games</button></div>
+</section>
+
+<section id="grown">
+  <h2>For grown-ups</h2>
+  <div class="card">
+    <p><b>Bun Bun</b> is a gentle play-and-learn game for children about 3 to 7.</p>
+    <ul>
+      <li>No ads, no in-app purchases, no links out.</li>
+      <li>No accounts and nothing is collected or sent anywhere. Stars and stickers are saved only on this device.</li>
+      <li>Bun Bun reads every question aloud in a warm recorded voice, so pre-readers can play. The voice is stored with the game, so nothing is sent anywhere.</li>
+      <li>Each game is 5 quick questions. Wrong taps just get a gentle "try again".</li>
+    </ul>
+    <div class="row"><button class="big alt" id="reset">Reset stars and stickers</button><button class="big" id="grownHome">Back</button></div>
+  </div>
+  <div class="card" id="lockCard">
+    <h3>Lock mode</h3>
+    <p id="lockState"></p>
+    <div class="row" style="margin-top:8px">
+      <button class="big" id="lockOn">Turn on Lock mode</button>
+      <button class="big" id="lockOff">Turn off Lock mode</button>
+      <button class="big alt" id="pinSet">Set a code</button>
+    </div>
+    <p style="margin-top:14px"><b>What Lock mode does:</b> the game fills the screen where the phone allows it, the back button and back swipe stay inside the game, and a 4-digit code is needed to open this corner or turn the lock off. If the game is closed or reloaded, the browser asks before leaving.</p>
+    <p><b>What it can't stop:</b> a web page can't block the phone's own home swipe, home button or app switcher. iPhones also don't allow full screen for web pages. To truly keep a child inside the game, use the phone's own lock below.</p>
+    <details><summary>iPhone or iPad: Guided Access</summary><ol>
+      <li>Open Settings, then Accessibility, then Guided Access, and turn it on.</li>
+      <li>Tap Passcode Settings and set a Guided Access passcode.</li>
+      <li>Open Bun Bun, then triple-click the side button (or the Home button) and tap Start.</li>
+      <li>To finish, triple-click the same button and enter your passcode.</li></ol></details>
+    <details><summary>Android: App pinning</summary><ol>
+      <li>Open Settings, then Security (on some phones Security and privacy, then More security settings), then App pinning or Screen pinning, and turn it on.</li>
+      <li>Turn on "Ask for PIN before unpinning" (or "Lock device when unpinning").</li>
+      <li>Open Bun Bun, swipe up and hold to see your recent apps, tap the browser's icon at the top of its card, then tap Pin.</li>
+      <li>To unpin, swipe up and hold (or hold Back and Overview together), then enter your PIN.</li></ol></details>
+    <p style="margin-top:12px;font-size:15px">Forgot your code? Tap "Forgot the code?" on the code screen and answer the grown-up math question. That clears the code and turns Lock mode off.</p>
+  </div>
+  <p class="ver" id="ver"></p>
+</section>
+</main>
+
+<div class="modal" id="padModal" role="dialog" aria-modal="true" aria-labelledby="padTitle">
+  <div class="pad">
+    <h3 id="padTitle">Grown-ups only</h3>
+    <p id="padSub">Enter your 4-digit code</p>
+    <div class="pins" id="pins"></div>
+    <div class="keys" id="keys"></div>
+    <button class="link" id="forgot">Forgot the code?</button>
+  </div>
+</div>
+<div class="modal" id="resume" role="dialog" aria-modal="true" aria-label="Keep playing">
+  <div class="pad">
+    <div id="resumeArt"></div>
+    <h3>Ready to play?</h3>
+    <div class="row" style="justify-content:center"><button class="big" id="resumeGo">Tap to play</button></div>
+    <button class="link" id="resumeUnlock">Grown-ups: unlock</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+// ---------- art ----------
+const blob=(c,face='',acc='')=>`<svg viewBox="0 0 200 200" role="img" aria-label="Bun Bun friend">
+<ellipse cx="100" cy="186" rx="58" ry="8" fill="rgba(0,0,0,.15)"/>
+${acc}
+<path d="M100 30c48 0 74 38 74 82 0 42-30 70-74 70s-74-28-74-70c0-44 26-82 74-82z" fill="${c}"/>
+<ellipse cx="72" cy="70" rx="18" ry="11" fill="#fff" opacity=".35" transform="rotate(-25 72 70)"/>
+<ellipse cx="78" cy="108" rx="16" ry="19" fill="#fff"/><ellipse cx="122" cy="108" rx="16" ry="19" fill="#fff"/>
+<circle cx="81" cy="112" r="9" fill="#2b2140"/><circle cx="125" cy="112" r="9" fill="#2b2140"/>
+<circle cx="84" cy="108" r="3" fill="#fff"/><circle cx="128" cy="108" r="3" fill="#fff"/>
+<circle cx="60" cy="138" r="8" fill="#ff8fa3" opacity=".7"/><circle cx="140" cy="138" r="8" fill="#ff8fa3" opacity=".7"/>
+${face||'<path d="M86 142q14 14 28 0" stroke="#2b2140" stroke-width="6" fill="none" stroke-linecap="round"/>'}
+</svg>`;
+const bunbun=()=>`<svg viewBox="0 0 200 230" role="img" aria-label="Bun Bun the blue bunny">
+<ellipse cx="100" cy="222" rx="62" ry="7" fill="rgba(0,0,0,.15)"/>
+<g stroke="#2f5fb8" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="66" cy="52" rx="19" ry="48" fill="#6fa8ff" transform="rotate(-14 66 52)"/>
+<path d="M120 80c6-44 24-70 44-62 18 8 8 34-10 52-12 12-22 18-34 10z" fill="#6fa8ff"/>
+<ellipse cx="100" cy="196" rx="52" ry="30" fill="#6fa8ff"/>
+<ellipse cx="66" cy="204" rx="16" ry="12" fill="#8dbbff"/><ellipse cx="134" cy="204" rx="16" ry="12" fill="#8dbbff"/>
+<circle cx="100" cy="128" r="64" fill="#6fa8ff"/>
+</g>
+<ellipse cx="66" cy="56" rx="9" ry="34" fill="#ffb8cc" transform="rotate(-14 66 56)"/>
+<path d="M128 74c5-30 18-48 32-44 10 4 2 22-10 34-8 8-14 12-22 10z" fill="#ffb8cc"/>
+<ellipse cx="100" cy="196" rx="26" ry="18" fill="#dbe9ff"/>
+<path d="M100 180v32" stroke="#2f5fb8" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M58 92q14-10 26-2v18q-12-6-26 0z" fill="#a9ccff" stroke="#2f5fb8" stroke-width="2.5" stroke-dasharray="4 3"/>
+<path d="M100 66v18" stroke="#2f5fb8" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="78" cy="122" r="12" fill="#2b2140"/><circle cx="122" cy="122" r="12" fill="#2b2140"/>
+<circle cx="78" cy="122" r="7" fill="none" stroke="#4b3f66" stroke-width="2"/><circle cx="122" cy="122" r="7" fill="none" stroke="#4b3f66" stroke-width="2"/>
+<circle cx="82" cy="117" r="3.5" fill="#fff"/><circle cx="126" cy="117" r="3.5" fill="#fff"/>
+<ellipse cx="100" cy="148" rx="30" ry="20" fill="#dbe9ff"/>
+<path d="M92 140q8-6 16 0q-2 8-8 10q-6-2-8-10z" fill="#ff7aa2"/>
+<path d="M100 150v6M100 156q-6 7-13 2M100 156q6 7 13 2" stroke="#2b2140" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="146" r="9" fill="#ff8fa3" opacity=".6"/><circle cx="140" cy="146" r="9" fill="#ff8fa3" opacity=".6"/>
+<path d="M100 190l-22-13v26z" fill="#ff5a5f" stroke="#c23a3f" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 190l22-13v26z" fill="#ff5a5f" stroke="#c23a3f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="190" r="7" fill="#ff7a7e" stroke="#c23a3f" stroke-width="2.5"/>
+</svg>`;
+const friends=[
+ {id:'letters',name:'Pip',c:'#ff5a5f',acc:`<path d="M70 44l-12-28 26 16zM130 44l12-28-26 16z" fill="#ff5a5f"/>`},
+ {id:'count',name:'Moxie',c:'#3fa7ff',acc:`<circle cx="100" cy="26" r="16" fill="#ffd23f"/>`},
+ {id:'colors',name:'Zuzu',c:'#9b5de5',acc:`<path d="M58 52q-10-30 14-34M142 52q10-30-14-34" stroke="#9b5de5" stroke-width="8" fill="none" stroke-linecap="round"/>`},
+ {id:'shapes',name:'Tock',c:'#ff9f1c',acc:`<rect x="78" y="10" width="44" height="30" rx="6" fill="#2b2140"/><rect x="66" y="36" width="68" height="8" rx="4" fill="#2b2140"/>`},
+ {id:'animals',name:'Bloop',c:'#2ec4b6',acc:`<path d="M60 60q-30-10-30 20q20 0 30-10M140 60q30-10 30 20q-20 0-30-10" fill="#2ec4b6"/>`}
+];
+const friendSvg=f=>blob(f.c,'',f.acc);
+
+const shapeSvg=(s,c='#3fa7ff')=>{const p={
+ circle:`<circle cx="50" cy="50" r="40" fill="${c}"/>`,
+ square:`<rect x="12" y="12" width="76" height="76" rx="8" fill="${c}"/>`,
+ triangle:`<path d="M50 8l44 80H6z" fill="${c}" stroke-linejoin="round"/>`,
+ star:`<path d="M50 5l13 28 30 3-23 21 7 30-27-16-27 16 7-30L7 36l30-3z" fill="${c}"/>`,
+ heart:`<path d="M50 88S8 62 8 34a21 21 0 0142-6 21 21 0 0142 6c0 28-42 54-42 54z" fill="${c}"/>`,
+ diamond:`<path d="M50 6l40 44-40 44-40-44z" fill="${c}"/>`};
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${p[s]}</svg>`};
+const colorBlob=c=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c26 0 42 18 42 42S76 92 50 92 8 74 8 50 24 8 50 8z" fill="${c}"/><ellipse cx="36" cy="32" rx="10" ry="6" fill="#fff" opacity=".4" transform="rotate(-30 36 32)"/></svg>`;
+
+// ---------- content ----------
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const others=(all,ans,n=2)=>shuffle(all.filter(x=>x!==ans)).slice(0,n);
+const COLORS={red:'#e63946',blue:'#2f7cff',yellow:'#ffd000',green:'#2bb24c',orange:'#ff8c1a',purple:'#8e44ec',pink:'#ff6fb5',brown:'#8b5a2b'};
+const SHAPES=['circle','square','triangle','star','heart','diamond'];
+const ANIMALS=[['cow','🐮','moo'],['dog','🐶','woof'],['cat','🐱','meow'],['duck','🦆','quack'],['pig','🐷','oink'],['sheep','🐑','baa'],['lion','🦁','roar'],['frog','🐸','ribbit'],['horse','🐴','neigh'],['owl','🦉','hoo hoo']];
+const COUNTERS=['🍎','🐞','🌼','🐟','🍓','🚗'];
+const LETTERS='ABCDEFGHIJKLMNOPRSTUW'.split('');
+const WORDS={A:'apple',B:'ball',C:'cat',D:'dog',E:'egg',F:'fish',G:'goat',H:'hat',I:'igloo',J:'jam',K:'kite',L:'lion',M:'moon',N:'nest',O:'octopus',P:'pig',R:'rain',S:'sun',T:'tree',U:'umbrella',W:'whale'};
+
+const GAMES=[
+ {id:'letters',title:'Letters',sub:'Find the letter',color:'#ff5a5f',icon:'<svg viewBox="0 0 100 100"><text x="50" y="76" font-size="78" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif">Aa</text></svg>',
+  make(){const a=pick(LETTERS);return{cat:'letters',item:a,text:`Find the letter <b>${a}</b>`,show:'',ans:a,opts:shuffle([a,...others(LETTERS,a)]).map(x=>[x,x])}}},
+ {id:'count',title:'Counting',sub:'How many?',color:'#3fa7ff',icon:'<svg viewBox="0 0 100 100"><text x="50" y="76" font-size="70" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif">123</text></svg>',
+  make(){const n=1+Math.floor(Math.random()*8),e=pick(COUNTERS),nums=[1,2,3,4,5,6,7,8,9];return{cat:'count',item:null,text:'How many can you count?',show:e.repeat(n).match(/./gu).map(x=>`<span>${x}</span>`).join(''),ans:n,opts:shuffle([n,...others(nums,n)]).map(x=>[x,x])}}},
+ {id:'colors',title:'Colors',sub:'Tap the color',color:'#9b5de5',icon:`<svg viewBox="0 0 100 100"><circle cx="34" cy="38" r="20" fill="#ffd000"/><circle cx="66" cy="38" r="20" fill="#ff5a5f"/><circle cx="50" cy="66" r="20" fill="#3fa7ff"/></svg>`,
+  make(){const k=Object.keys(COLORS),a=pick(k);return{cat:'colors',item:a,text:`Tap the <b>${a}</b> one`,show:'',ans:a,opts:shuffle([a,...others(k,a)]).map(x=>[x,colorBlob(COLORS[x])])}}},
+ {id:'shapes',title:'Shapes',sub:'Find the shape',color:'#ff9f1c',icon:`<svg viewBox="0 0 100 100"><circle cx="30" cy="34" r="18" fill="#fff"/><rect x="54" y="16" width="34" height="34" rx="4" fill="#fff"/><path d="M50 52l26 40H24z" fill="#fff"/></svg>`,
+  make(){const a=pick(SHAPES),cs=shuffle(Object.values(COLORS));return{cat:'shapes',item:a,text:`Find the <b>${a}</b>`,show:'',ans:a,opts:shuffle([a,...others(SHAPES,a)]).map((x,i)=>[x,shapeSvg(x,cs[i])])}}},
+ {id:'animals',title:'Animals',sub:'Who says that?',color:'#2ec4b6',icon:'<svg viewBox="0 0 100 100"><text x="50" y="72" font-size="58" text-anchor="middle">🐮</text></svg>',
+  make(){const a=pick(ANIMALS);return{cat:'animals',item:a[2],text:`Who says <b>"${a[2]}"</b>?`,show:'',ans:a[0],opts:shuffle([a,...others(ANIMALS,a)]).map(x=>[x[0],x[1]])}}}
+];
+
+// ---------- state ----------
+const KEY='blickie-v1';
+let save={stars:0,stickers:[],sound:true};
+try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+let cur=null; // {game, round, q, locked}
+const $=id=>document.getElementById(id);
+const ROUNDS=5;
+
+// ---------- sound ----------
+let ac;
+const tone=(f,t=.12,d=0)=>{if(!save.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+t);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+t)}catch(e){}};
+const yay=()=>{tone(660,.12);tone(880,.12,.1);tone(1100,.2,.2)};
+const nope=()=>tone(240,.18);
+// Bun Bun's voice: several recorded ways to say every line, played from this page's own files
+const VT={"letters": ["Find the letter {L}! {L} is for {W}.", "Can you spot the letter {L}? Like in {W}!", "Where is {L}? {L}, like {W}.", "Let's look for the letter {L}. {L} is for {W}!", "Tap the letter {L}. {W} starts with {L}!"], "count": ["How many can you count?", "Let's count them together! How many are there?", "Count with me! How many do you see?", "Ooh, how many are there?", "Can you count them all? How many?"], "colors": ["Tap the {X} one.", "Which one is {X}?", "Can you find {X}?", "Where's the {X} one?", "Ooh, find the color {X}!"], "shapes": ["Find the {X}.", "Which one is the {X}?", "Can you spot the {X}?", "Where's the {X} hiding?", "Tap the {X}, please!"], "animals": ["Who says {X}?", "{X}! Which animal says that?", "Listen! {X}! Who makes that sound?", "Which friend goes {X}?", "Hmm, who says {X}?"], "praise": ["Yay!", "Great job!", "You got it!", "Super!", "Woo hoo!", "Amazing!", "That's right!", "You're so smart!", "High five!"], "oops": ["Oops! Try again.", "Almost! Try another one.", "Hmm, not that one. Try again!", "Good try! Let's try again.", "Oh, so close! Try again."], "winNew": ["You did it! You won a new sticker. Say hi to {X}!", "Hooray! {X} is your new sticker friend!", "Wow, you won! Meet your new friend, {X}!", "Yippee! {X} wants to join your sticker book!", "You did it! Here comes {X}, your brand new sticker!"], "winOld": ["You did it! {X} is so proud of you!", "Great playing! {X} is cheering for you!", "Hooray! {X} says you're a superstar!", "Woo hoo! {X} loves playing with you!", "You did it again! {X} is doing a happy dance!"], "hi": ["Hi! I'm Bun Bun. Let's play and learn!", "Hello, friend! Pick a game to play!", "Yay, you're here! What should we play?", "Hi hi! Want to play with me?", "Hello! I love learning with you!"], "book": ["Here are your stickers.", "Look at all your sticker friends!", "Ooh, let's see your stickers!", "Here's your sticker book!", "Look who you've met so far!"], "allDone": ["Wow! You found all of Bun Bun's friends!", "You collected every sticker! Hooray!", "All my friends are here! You're amazing!"]};
+const last={};
+const slug=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const choose=cat=>{const n=VT[cat].length;let i;do i=Math.floor(Math.random()*n);while(n>1&&i===last[cat]);return last[cat]=i};
+const player=new Audio();player.preload='auto';
+let unlocked=false;
+addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{player.muted=true;player.src='audio/praise-0.mp3';player.play().then(()=>{player.pause();player.muted=false}).catch(()=>{player.muted=false})}catch(e){}},{capture:true,once:true});
+// fallback only, if a clip can't play: a plain, friendly built-in voice (never novelty voices)
+const GOOD=/^(samantha|ava|allison|susan|zoe|karen|moira|tessa|serena|nicky|google us english|microsoft (aria|jenny|ana|zira))/i;
+const fallbackVoice=()=>{try{return speechSynthesis.getVoices().find(v=>GOOD.test(v.name)&&/^en/i.test(v.lang))||null}catch(e){return null}};
+const speakFallback=t=>{if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=fallbackVoice();if(v)u.voice=v;u.lang='en-US';u.rate=.95;u.pitch=1;speechSynthesis.speak(u)}catch(e){}};
+const voice=(cat,item=null,i=choose(cat))=>{
+  if(!save.sound||!VT[cat])return i;
+  const text=VT[cat][i].replace(/\{L\}/g,item).replace(/\{W\}/g,WORDS[item]||'').replace(/\{X\}/g,item??'');
+  try{player.pause();player.src=`audio/${cat}-${i}${item!=null?'-'+slug(item):''}.mp3`;player.currentTime=0;player.play().catch(()=>speakFallback(text))}catch(e){speakFallback(text)}
+  return i};
+
+// ---------- screens ----------
+const screens=['home','play','win','book','grown'];
+const go=s=>{screens.forEach(x=>$(x).style.display=x===s?'block':'none');window.scrollTo(0,0)};
+const paintTop=()=>{$('stars').textContent=save.stars;$('soundBtn').textContent=save.sound?'Sound on':'Sound off'};
+
+$('heroArt').innerHTML=bunbun();
+$('askArt').innerHTML=bunbun();
+$('games').innerHTML=GAMES.map(g=>`<button class="game" style="background:${g.color}" data-g="${g.id}">${g.icon}${g.title}<span>${g.sub}${save.stickers.includes(g.id)?' · sticker won':''}</span></button>`).join('');
+
+const renderGames=()=>$('games').querySelectorAll('.game').forEach(b=>{const g=GAMES.find(x=>x.id===b.dataset.g);b.querySelector('span').textContent=g.sub+(save.stickers.includes(g.id)?' · sticker won':'')});
+
+const start=(id,round=0)=>{cur={game:id,round};ask();go('play')};
+const ask=()=>{
+  const g=GAMES.find(x=>x.id===cur.game);
+  cur.q=cur.q&&cur.keep?cur.q:g.make();if(!cur.keep)delete cur.q.v;cur.keep=false;cur.locked=false;
+  $('dots').innerHTML=Array.from({length:ROUNDS},(_,i)=>`<i class="${i<cur.round?'on':''}"></i>`).join('');
+  $('q').innerHTML=cur.q.text;
+  $('show').innerHTML=cur.q.show;
+  $('opts').innerHTML=cur.q.opts.map(([v,h])=>`<button class="opt" data-v="${v}" aria-label="${v}">${h}</button>`).join('');
+  cur.q.v=voice(cur.q.cat,cur.q.item,cur.q.v??choose(cur.q.cat));
+};
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||cur.locked)return;
+  if(String(b.dataset.v)===String(cur.q.ans)){
+    cur.locked=true;b.classList.add('good');yay();save.stars++;store();paintTop();
+    voice('praise');
+    setTimeout(()=>{cur.round++;cur.q=null;cur.round>=ROUNDS?finish():ask()},1100);
+  }else{b.classList.add('bad');nope();voice('oops')}
+});
+const finish=()=>{
+  const f=friends.find(x=>x.id===cur.game),isNew=!save.stickers.includes(f.id);
+  if(isNew){save.stickers.push(f.id);store()}
+  $('winArt').innerHTML=friendSvg(f).replace('<svg','<svg class="sticker"');
+  $('winTxt').textContent=isNew?`You won a new sticker: ${f.name}!`:`${f.name} is so proud of you!`;
+  voice(isNew?'winNew':'winOld',f.name);
+  yay();cur=null;renderGames();go('win');
+};
+const showBook=()=>{
+  $('stickers').innerHTML=friends.map(f=>{const has=save.stickers.includes(f.id),g=GAMES.find(x=>x.id===f.id);return`<div class="st ${has?'':'locked'}">${friendSvg(f)}<div>${has?f.name:'?'}</div><small>${has?'From '+g.title:'Win '+g.title}</small></div>`}).join('');
+  go('book');
+  voice(save.stickers.length===friends.length?'allDone':'book');
+};
+
+$('heroArt').addEventListener('click',()=>voice('hi'));
+$('heroArt').style.cursor='pointer';
+$('games').addEventListener('click',e=>{const b=e.target.closest('.game');if(b)start(b.dataset.g)});
+$('back').onclick=()=>{cur=null;try{player.pause()}catch(e){}go('home')};
+$('again').onclick=()=>cur&&voice(cur.q.cat,cur.q.item,cur.q.v);
+$('winHome').onclick=$('bookHome').onclick=$('grownHome').onclick=()=>go('home');
+$('winBook').onclick=$('bookBtn').onclick=showBook;
+$('soundBtn').onclick=()=>{save.sound=!save.sound;if(!save.sound)window.speechSynthesis?.cancel();store();paintTop()};
+$('reset').onclick=()=>{save.stars=0;save.stickers=[];store();paintTop();renderGames();$('reset').textContent='All reset'};
+
+// grown-up gate: press and hold 2 seconds
+{const b=$('grownBtn'),bar=b.querySelector('b');let t0,raf;
+ const stop=()=>{cancelAnimationFrame(raf);bar.style.width='0'};
+ const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2000);bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(tick);else{stop();const open=()=>{$('reset').textContent='Reset stars and stickers';paintLock();go('grown')};save.locked?openPad('unlock',open):open()}};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();t0=performance.now();tick()});
+ ['pointerup','pointerleave','pointercancel'].forEach(x=>b.addEventListener(x,stop));
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){t0=performance.now();tick()}});
+ b.addEventListener('keyup',stop);
+ b.addEventListener('contextmenu',e=>e.preventDefault());}
+
+// ---------- lock mode ----------
+const VERSION='Update 1';
+$('ver').textContent=VERSION;
+$('resumeArt').innerHTML=bunbun();
+let toastT;
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)};
+const fsOK=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const inFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const enterFS=()=>{if(!fsOK()||inFS())return;const el=document.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});r?.catch?.(()=>{})}catch(e){}};
+const exitFS=()=>{if(!inFS())return;try{const r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);r?.catch?.(()=>{})}catch(e){}};
+const trap=()=>{try{history.pushState({bunbun:1},'')}catch(e){}};
+const paintLock=()=>{
+  document.documentElement.classList.toggle('locked',!!save.locked);
+  $('lockState').textContent=save.locked?'Lock mode is on.':save.pin?'Lock mode is off. Your code is set.':'Lock mode is off. Set a 4-digit code to use it.';
+  $('lockOn').style.display=save.locked?'none':'';
+  $('lockOff').style.display=save.locked?'':'none';
+  $('pinSet').textContent=save.pin?'Change code':'Set a code';
+};
+const lockOn=()=>{save.locked=true;store();paintLock();trap();enterFS();go('home');toast('Lock mode is on')};
+const lockOff=()=>{save.locked=false;store();paintLock();exitFS();toast('Lock mode is off')};
+
+// keypad
+const PAD={mode:null,entry:'',first:'',ok:null,ans:0};
+const LIMIT=5,WAIT=30000;
+const padKeys=()=>{const math=PAD.mode==='math';
+  $('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')+
+   `<button class="sm" data-k="x">Cancel</button><button data-k="0">0</button><button class="sm" data-k="d" aria-label="Delete">Delete</button>`+(math?'<button class="ok" data-k="ok">OK</button>':'');
+  $('forgot').style.display=PAD.mode==='unlock'||PAD.mode==='verify'?'':'none'};
+const paintPins=()=>{$('pins').innerHTML=PAD.mode==='math'?`<b>${PAD.entry||'?'}</b>`:Array.from({length:4},(_,i)=>`<i class="${i<PAD.entry.length?'on':''}"></i>`).join('')};
+const padText=(t,sub)=>{$('padTitle').textContent=t;$('padSub').textContent=sub};
+const openPad=(mode,ok)=>{
+  PAD.mode=mode;PAD.entry='';PAD.ok=ok;
+  if(mode==='unlock'||mode==='verify')padText('Grown-ups only','Enter your 4-digit code');
+  if(mode==='set1')padText('Set a code','Choose 4 numbers a child won\'t guess');
+  if(mode==='set2')padText('Set a code','Enter the same 4 numbers again');
+  if(mode==='math'){const a=12+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*7);PAD.ans=a*b;padText('Grown-up check',`What is ${a} \u00d7 ${b}?`)}
+  padKeys();paintPins();$('padModal').classList.add('on');
+  $('keys').querySelector('button')?.focus({preventScroll:true});
+};
+const closePad=()=>{$('padModal').classList.remove('on');PAD.mode=null;PAD.entry=''};
+const padBad=msg=>{const p=$('pins');p.classList.remove('bad');void p.offsetWidth;p.classList.add('bad');nope();PAD.entry='';paintPins();if(msg)$('padSub').textContent=msg};
+const waitLeft=()=>Math.max(0,(save.padUntil||0)-Date.now());
+const failed=()=>{save.padFails=(save.padFails||0)+1;if(save.padFails>=LIMIT){save.padUntil=Date.now()+WAIT;save.padFails=0}store()};
+const submit=()=>{
+  const m=PAD.mode,e=PAD.entry;
+  if(m==='set1'){PAD.first=e;openPad('set2',PAD.ok);return}
+  if(m==='set2'){if(e===PAD.first){save.pin=e;store();paintLock();const ok=PAD.ok;closePad();toast('Code saved');ok?.()}else{PAD.mode='set1';padText('Set a code','Those didn\'t match. Choose 4 numbers again');padBad()}return}
+  if(waitLeft()){padBad(`Too many tries. Wait ${Math.ceil(waitLeft()/1000)} seconds.`);return}
+  if(m==='unlock'||m==='verify'){if(e===save.pin){save.padFails=0;store();const ok=PAD.ok;closePad();ok?.()}else{failed();padBad(waitLeft()?`Too many tries. Wait ${Math.ceil(WAIT/1000)} seconds.`:'That\'s not the code. Try again.')}return}
+  if(m==='math'){if(+e===PAD.ans){save.padFails=0;save.pin='';store();closePad();lockOff();paintLock();toast('Code cleared and Lock mode is off')}else{failed();padBad(waitLeft()?`Too many tries. Wait ${Math.ceil(WAIT/1000)} seconds.`:'Not quite. Try again.')}}
+};
+$('keys').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k==='x'){closePad();return}
+  if(k==='d'){PAD.entry=PAD.entry.slice(0,-1);paintPins();return}
+  if(k==='ok'){if(PAD.entry)submit();return}
+  const max=PAD.mode==='math'?3:4;if(PAD.entry.length>=max)return;
+  PAD.entry+=k;tone(520,.05);paintPins();
+  if(PAD.mode!=='math'&&PAD.entry.length===4)setTimeout(submit,150);
+});
+addEventListener('keydown',ev=>{if(!PAD.mode)return;if(/^[0-9]$/.test(ev.key))$('keys').querySelector(`[data-k="${ev.key}"]`)?.click();else if(ev.key==='Backspace')$('keys').querySelector('[data-k="d"]').click();else if(ev.key==='Escape')closePad();else if(ev.key==='Enter'&&PAD.mode==='math')$('keys').querySelector('[data-k="ok"]')?.click()});
+$('forgot').onclick=()=>openPad('math',null);
+
+$('lockOn').onclick=()=>save.pin?lockOn():openPad('set1',lockOn);
+$('lockOff').onclick=()=>openPad('verify',lockOff);
+$('pinSet').onclick=()=>save.pin?openPad('verify',()=>openPad('set1',null)):openPad('set1',null);
+$('lockBadge').onclick=()=>openPad('unlock',lockOff);
+const showResume=()=>{if(!save.locked)return;$('resume').classList.add('on')};
+$('resumeGo').onclick=()=>{$('resume').classList.remove('on');trap();enterFS()};
+$('resumeUnlock').onclick=()=>{$('resume').classList.remove('on');openPad('unlock',lockOff)};
+addEventListener('popstate',()=>{if(save.locked){trap();toast('Bun Bun is locked. Ask a grown-up.')}});
+addEventListener('beforeunload',ev=>{if(save.locked){ev.preventDefault();ev.returnValue=''}});
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{if(save.locked&&!inFS()&&fsOK())showResume()}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&save.locked&&fsOK()&&!inFS())showResume()});
+addEventListener('contextmenu',ev=>{if(save.locked)ev.preventDefault()});
+paintLock();
+if(save.locked){trap();if(fsOK())showResume()}
+
+// keep game in progress across page refreshes
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({cur,screen:screens.find(s=>$(s).style.display==='block')}));
+const boot=d=>{paintTop();if(d?.cur?.q?.cat){cur=d.cur;cur.keep=true;ask();go('play')}else go('home')};
+h?.ready?h.ready(boot):boot(h?.data??{});
+}
+</script>
+</body>
+</html>
