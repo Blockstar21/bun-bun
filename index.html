@@ -607,7 +607,7 @@ $('opts').addEventListener('click',e=>{
   else{b.classList.add('bad');miss(b)}
 });
 // ---------- balloon field ----------
-let spawnT=null;
+let spawnT=null,recentLanes=[],lastDecoy=null;
 const stopField=()=>{clearTimeout(flipT);$('field').classList.remove('hinting');delete $('field').dataset.hint;clearInterval(spawnT);spawnT=null;$('field').innerHTML=''};
 const BCOL=['#ff5a5f','#3fa7ff','#ffc61a','#2bb24c','#9b5de5','#ff8c1a','#ff6fb5'];
 const balloonSvg=(c,label)=>`<svg viewBox="0 0 100 150" aria-hidden="true"><path d="M50 108q-6 14 4 24t-2 18" stroke="rgba(43,33,64,.45)" stroke-width="2" fill="none"/>
@@ -618,10 +618,10 @@ const balloonSvg=(c,label)=>`<svg viewBox="0 0 100 150" aria-hidden="true"><path
 ${label?`<text x="50" y="66" font-size="40" font-weight="800" text-anchor="middle" fill="#fff" font-family="&quot;Baloo 2&quot;,sans-serif" stroke="rgba(0,0,0,.18)" stroke-width="1.5">${label}</text>`:''}</svg>`;
 const spawn=()=>{const q=cur?.q;if(!q||q.kind!=='balloon')return;const f=$('field');if(f.children.length>=7)return;
   const ansOnField=[...f.querySelectorAll('.balloon:not(.gone)')].some(b=>b.dataset.v===String(q.ans));
-  const o=!ansOnField&&Math.random()<.55?q.ans:pick(q.pool);
+  let o=!ansOnField&&Math.random()<.55?q.ans:pick(q.pool);if(o!==q.ans&&o===lastDecoy)o=pick(q.pool.filter(x=>x!==o));if(o!==q.ans)lastDecoy=o;
   const b=document.createElement('button');b.className='balloon';b.dataset.v=o;b.setAttribute('aria-label',q.type==='letter'?'letter '+o:o+' balloon');
   b.innerHTML=balloonSvg(q.type==='color'?COLORS[o]:pick(BCOL),q.type==='letter'?o:'');
-  const lanes=5,lane=Math.floor(Math.random()*lanes);b.style.left=`${lane*19.5+Math.random()*2}%`;
+  const lane=pick([0,1,2,3,4].filter(x=>!recentLanes.includes(x)));recentLanes=[lane,...recentLanes].slice(0,3);b.style.left=`${lane*19.5+Math.random()*2}%`;
   b.style.animationDuration=(6+Math.random()*3)+'s';
   b.addEventListener('animationend',ev=>{if(ev.animationName==='rise')b.remove()});
   if(f.dataset.hint===String(o)&&f.classList.contains('hinting'))b.classList.add('hint');
