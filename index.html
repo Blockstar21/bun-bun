@@ -11,13 +11,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="Bun Bun is a play-and-learn game for young children starring Bun Bun, a soft blue bunny with a red bow who reads each question aloud. Seven short games cover letters, counting, colors, shapes, animals, popping balloons and a memory match, set in a drawn sunny meadow, with sticker-book rewards. Grown-ups get progress notes and a Lock mode with a 4-digit code. No ads, no accounts, nothing collected.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/baloo2-latin.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1a3a);--card:light-dark(#fff8e1,#2c2856);--ink:light-dark(#2b2140,#fff5d6);--teal:#17a398;--coral:#ff5a5f;--sky:#3fa7ff;--soft:light-dark(#ffe58a,#3a3570)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:transparent;touch-action:manipulation;color:var(--ink);font:18px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background:transparent;touch-action:manipulation;color:var(--ink);font:18px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 header{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:980px;margin:auto}
@@ -134,7 +134,7 @@ main{max-width:980px;margin:auto;padding:0 16px 32px}
 .bookcount span i{display:block;height:100%;background:linear-gradient(90deg,#ffc61a,#ff8c1a);border-radius:99px}
 #grown .card{background:var(--card);border-radius:24px;padding:20px;text-align:left;max-width:640px;margin:auto;font-size:17px}
 #grown li{margin:6px 0}
-.hold{position:relative;overflow:hidden}
+.hold{position:relative;overflow:hidden;touch-action:none}
 .hold b{position:absolute;inset:0 auto 0 0;width:0;background:rgba(23,163,152,.35)}
 .sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .sky svg{width:100%;height:100%;display:block}
@@ -476,10 +476,10 @@ const WORDS={A:'apple',B:'ball',C:'cat',D:'dog',E:'egg',F:'fish',G:'goat',H:'hat
 const balloonIcon=`<svg viewBox="0 0 100 100"><path d="M36 70q-4 10 2 18M66 66q4 12-2 22" stroke="#fff" stroke-width="2.5" fill="none"/><ellipse cx="36" cy="40" rx="20" ry="25" fill="#ffc61a"/><ellipse cx="66" cy="38" rx="20" ry="25" fill="#3fa7ff"/><ellipse cx="30" cy="30" rx="5" ry="8" fill="#fff" opacity=".5"/><ellipse cx="60" cy="28" rx="5" ry="8" fill="#fff" opacity=".5"/></svg>`;
 const memoryIcon=`<svg viewBox="0 0 100 100"><rect x="10" y="20" width="36" height="50" rx="8" fill="#fff" transform="rotate(-10 28 45)"/><rect x="52" y="24" width="36" height="50" rx="8" fill="#fff" transform="rotate(8 70 49)"/><circle cx="28" cy="44" r="10" fill="#ffb8cc"/><circle cx="70" cy="48" r="10" fill="#ffb8cc"/></svg>`;
 const GAMES=[
- {id:'letters',title:'Letters',sub:'Find the letter',color:'#ff5a5f',icon:'<svg viewBox="0 0 100 100"><text x="50" y="76" font-size="78" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif">Aa</text></svg>',
+ {id:'letters',title:'Letters',sub:'Find the letter',color:'#ff5a5f',icon:'<svg viewBox="0 0 100 100"><text x="50" y="76" font-size="78" font-weight="800" text-anchor="middle" fill="#fff" font-family="&quot;Baloo 2&quot;,sans-serif">Aa</text></svg>',
   make(){const a=pickW(LETTERS);return{cat:'letters',item:a,text:`Find the letter <b>${a}</b>`,show:'',ans:a,opts:shuffle([a,...others(LETTERS,a)]).map(x=>[x,x])}}},
- {id:'count',title:'Counting',sub:'How many?',color:'#3fa7ff',icon:'<svg viewBox="0 0 100 100"><text x="50" y="76" font-size="70" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif">123</text></svg>',
-  make(){const top=[5,8,10][Math.min(level(),2)],n=pickW(Array.from({length:top},(_,i)=>i+1)),e=pick(COUNTERS),nums=[1,2,3,4,5,6,7,8,9,10].filter(x=>Math.abs(x-n)<=3);return{cat:'count',item:null,text:'How many can you count? <small>Tap each one to count it.</small>',show:Array.from({length:n},(_,i)=>`<button class="cnt" style="animation-delay:${i*90}ms" aria-label="${e}">${countSvg(e)}<b></b></button>`).join(''),ans:n,opts:shuffle([n,...others(nums,n)]).map(x=>[x,numFace(x)])}}},
+ {id:'count',title:'Counting',sub:'How many?',color:'#3fa7ff',icon:'<svg viewBox="0 0 100 100"><text x="50" y="76" font-size="70" font-weight="800" text-anchor="middle" fill="#fff" font-family="&quot;Baloo 2&quot;,sans-serif">123</text></svg>',
+  make(){const top=[5,5,8,10][Math.min(level(),3)],n=pickW(Array.from({length:top},(_,i)=>i+1)),e=pick(COUNTERS),nums=[1,2,3,4,5,6,7,8,9,10].filter(x=>Math.abs(x-n)<=3);return{cat:'count',item:null,text:'How many can you count? <small>Tap each one to count it.</small>',show:Array.from({length:n},(_,i)=>`<button class="cnt" style="animation-delay:${i*90}ms" aria-label="${e}">${countSvg(e)}<b></b></button>`).join(''),ans:n,opts:shuffle([n,...others(nums,n)]).map(x=>[x,numFace(x)])}}},
  {id:'colors',title:'Colors',sub:'Tap the color',color:'#9b5de5',icon:`<svg viewBox="0 0 100 100"><circle cx="34" cy="38" r="20" fill="#ffd000"/><circle cx="66" cy="38" r="20" fill="#ff5a5f"/><circle cx="50" cy="66" r="20" fill="#3fa7ff"/></svg>`,
   make(){const k=Object.keys(COLORS),a=pickW(k);return{cat:'colors',item:a,text:`Tap the <b>${a}</b> one`,show:'',ans:a,opts:shuffle([a,...others(k,a)]).map(x=>[x,colorBlob(COLORS[x])])}}},
  {id:'shapes',title:'Shapes',sub:'Find the shape',color:'#ff9f1c',icon:`<svg viewBox="0 0 100 100"><circle cx="30" cy="34" r="18" fill="#fff"/><rect x="54" y="16" width="34" height="34" rx="4" fill="#fff"/><path d="M50 52l26 40H24z" fill="#fff"/></svg>`,
@@ -496,7 +496,9 @@ const GAMES=[
 // ---------- state ----------
 const KEY='blickie-v1';
 let save={stars:0,stickers:[],sound:true};
-try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d&&typeof d==='object')Object.assign(save,d)}catch(e){}
+if(!Array.isArray(save.stickers))save.stickers=[];save.stars=Math.max(0,+save.stars||0);if(typeof save.sound!=='boolean')save.sound=true;
+for(const k of ['wins','skill'])if(!save[k]||typeof save[k]!=='object')save[k]={};
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 let cur=null; // {game, round, q, locked}
 const $=id=>document.getElementById(id);
@@ -504,7 +506,7 @@ const ROUNDS=5;
 
 // ---------- sound ----------
 let ac;
-const tone=(f,t=.12,d=0)=>{if(!save.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+t);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+t)}catch(e){}};
+const tone=(f,t=.12,d=0)=>{if(!save.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume?.();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+t);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+t)}catch(e){}};
 const yay=()=>{tone(660,.12);tone(880,.12,.1);tone(1100,.2,.2)};
 const nope=()=>tone(240,.18);
 // Bun Bun's voice: several recorded ways to say every line, played from this page's own files
@@ -513,8 +515,8 @@ const last={};
 const slug=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const choose=cat=>{const n=VT[cat].length;let i;do i=Math.floor(Math.random()*n);while(n>1&&i===last[cat]);return last[cat]=i};
 const player=new Audio();player.preload='auto';
-let unlocked=false;
-addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{player.muted=true;player.src='audio/praise-0.mp3';player.play().then(()=>{player.pause();player.muted=false}).catch(()=>{player.muted=false})}catch(e){}},{capture:true,once:true});
+let unlocked=false,playTok=0;
+addEventListener('pointerdown',()=>{if(unlocked)return;unlocked=true;try{if(ac&&ac.state==='suspended')ac.resume?.()}catch(e){}try{const t=++playTok;player.muted=true;player.src='audio/praise-0.mp3';player.play().then(()=>{if(t===playTok)player.pause();player.muted=false}).catch(()=>{player.muted=false})}catch(e){player.muted=false}},{capture:true,once:true});
 // fallback only, if a clip can't play: a plain, friendly built-in voice (never novelty voices)
 // Phone voice: the most natural voice on this device (Premium/Enhanced/Siri first). Never a novelty voice.
 const GOOD=/^(samantha|ava|allison|susan|zoe|karen|moira|tessa|serena|nicky|evan|nathan|joelle|noelle|google us english|microsoft (aria|jenny|ana|zira|guy))/i;
@@ -525,8 +527,9 @@ const findVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.t
 try{findVoice();speechSynthesis.addEventListener?.('voiceschanged',()=>{findVoice();paintVoice?.()})}catch(e){}
 const speakPhone=t=>{if(!window.speechSynthesis)return false;const v=bestV||findVoice();if(!v)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=v;u.lang=v.lang;u.rate=.95;u.pitch=1.05;speechSynthesis.speak(u);return true}catch(e){return false}};
 const lineText=(cat,item,i)=>VT[cat][i].replace(/\{L\}/g,item).replace(/\{W\}/g,WORDS[item]||'').replace(/\{X\}/g,item??'');
-const playClip=(src,text)=>{if(save.voice==='phone'&&speakPhone(text))return;try{window.speechSynthesis?.cancel()}catch(e){}
-  try{player.pause();player.src=src;player.currentTime=0;player.play().catch(()=>speakPhone(text))}catch(e){speakPhone(text)}};
+const playClip=(src,text)=>{const tok=++playTok;if(save.voice==='phone'&&speakPhone(text))return;try{window.speechSynthesis?.cancel()}catch(e){}
+  const fail=()=>{if(tok===playTok&&save.sound)speakPhone(text)};
+  try{player.pause();player.muted=false;player.onerror=fail;player.src=src;player.currentTime=0;const p=player.play();p?.catch?.(e=>{if(e&&e.name==='NotSupportedError')fail()})}catch(e){fail()}};
 const voice=(cat,item=null,i=choose(cat))=>{
   if(!save.sound||!VT[cat])return i;
   playClip(`audio/${cat}-${i}${item!=null?'-'+slug(item):''}.mp3`,lineText(cat,item,i));
@@ -586,16 +589,16 @@ $('board').addEventListener('click',e=>{const b=e.target.closest('.card3');if(!b
   const open=cs.filter(x=>x.up&&!x.done);if(open.length>=2)return;
   c.up=true;b.classList.add('up');b.setAttribute('aria-label',c.k);tone(700,.06);
   if(open.length===1){const o=open[0];
-    if(o.k===c.k){o.done=c.done=true;o.up=c.up=false;
-      setTimeout(()=>{$('board').querySelectorAll('.card3').forEach((el,i)=>{if(cs[i]===o||cs[i]===c)el.classList.add('done')});
+    if(o.k===c.k){o.done=c.done=true;o.up=c.up=false;const sess=cur;
+      setTimeout(()=>{if(cur!==sess)return;$('board').querySelectorAll('.card3').forEach((el,i)=>{if(cs[i]===o||cs[i]===c)el.classList.add('done')});
         const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y,14);yay();react('cheer');voice('praise');
         setTimeout(()=>{flyStar(x,y);save.stars++;store();setTimeout(paintTop,750)},150);
         cur.round++;$('dots').querySelectorAll('i').forEach((d,i)=>{if(i<cur.round)d.classList.add('on');if(i===cur.round-1)d.classList.add('new')});
-        if(cur.round>=ROUNDS){cur.locked=true;setTimeout(finish,1300)}},350)}
+        if(cur.round>=ROUNDS){cur.locked=true;setTimeout(()=>{if(cur===sess)finish()},1300)}},350)}
     else{setTimeout(()=>{nope();react('think')},350);clearTimeout(flipT);flipT=setTimeout(()=>{o.up=c.up=false;$('board').querySelectorAll('.card3').forEach((el,i)=>{if(!cs[i].up&&!cs[i].done){el.classList.remove('up');el.setAttribute('aria-label','hidden card')}})},1100)}}
 });
 const reward=b=>{cur.locked=true;react('cheer');yay();const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y);setTimeout(()=>{flyStar(x,y);save.stars++;store();setTimeout(paintTop,750)},150);
-  voice('praise');setTimeout(()=>{if(!cur)return;cur.round++;cur.q=null;cur.round>=ROUNDS?finish():ask()},1100)};
+  voice('praise');const c=cur;setTimeout(()=>{if(cur!==c)return;cur.round++;cur.q=null;cur.round>=ROUNDS?finish():ask()},1100)};
 const miss=b=>{nope();voice('oops');react('think');cur.q.tries=(cur.q.tries||0)+1;if(cur.q.tries===1)mark(false);
   if(cur.q.tries>=2){const v=String(cur.q.ans);[...$('opts').querySelectorAll('.opt')].find(x=>x.dataset.v===v)?.classList.add('hint');$('field').classList.add('hinting');$('field').dataset.hint=v;$('field').querySelectorAll('.balloon').forEach(x=>x.classList.toggle('hint',x.dataset.v===v))}};
 $('opts').addEventListener('click',e=>{
@@ -612,20 +615,20 @@ const balloonSvg=(c,label)=>`<svg viewBox="0 0 100 150" aria-hidden="true"><path
 <path d="M50 6C24 6 10 28 10 50c0 28 22 50 40 56 18-6 40-28 40-56C90 28 76 6 50 6z" fill="url(#fShade)"/>
 <ellipse cx="34" cy="32" rx="9" ry="15" fill="#fff" opacity=".45" transform="rotate(25 34 32)"/>
 <path d="M44 106h12l-3 7h-6z" fill="${c}"/>
-${label?`<text x="50" y="66" font-size="40" font-weight="800" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif" stroke="rgba(0,0,0,.18)" stroke-width="1.5">${label}</text>`:''}</svg>`;
+${label?`<text x="50" y="66" font-size="40" font-weight="800" text-anchor="middle" fill="#fff" font-family="&quot;Baloo 2&quot;,sans-serif" stroke="rgba(0,0,0,.18)" stroke-width="1.5">${label}</text>`:''}</svg>`;
 const spawn=()=>{const q=cur?.q;if(!q||q.kind!=='balloon')return;const f=$('field');if(f.children.length>=7)return;
   const ansOnField=[...f.querySelectorAll('.balloon:not(.gone)')].some(b=>b.dataset.v===String(q.ans));
   const o=!ansOnField&&Math.random()<.55?q.ans:pick(q.pool);
   const b=document.createElement('button');b.className='balloon';b.dataset.v=o;b.setAttribute('aria-label',q.type==='letter'?'letter '+o:o+' balloon');
   b.innerHTML=balloonSvg(q.type==='color'?COLORS[o]:pick(BCOL),q.type==='letter'?o:'');
-  const lanes=5,lane=Math.floor(Math.random()*lanes);b.style.left=`calc(${lane*(100/lanes)}% + ${Math.random()*4}%)`;
+  const lanes=5,lane=Math.floor(Math.random()*lanes);b.style.left=`${lane*19.5+Math.random()*2}%`;
   b.style.animationDuration=(6+Math.random()*3)+'s';
   b.addEventListener('animationend',ev=>{if(ev.animationName==='rise')b.remove()});
   if(f.dataset.hint===String(o)&&f.classList.contains('hinting'))b.classList.add('hint');
   f.appendChild(b)};
 const startField=()=>{stopField();const q=cur.q,f=$('field');
-  if(calm()){f.classList.add('still');shuffle([q.ans,...q.pool.filter(x=>x!==q.ans).slice(0,3)]).forEach(o=>{const b=document.createElement('button');b.className='balloon';b.dataset.v=o;b.setAttribute('aria-label',String(o));b.innerHTML=balloonSvg(q.type==='color'?COLORS[o]:pick(BCOL),q.type==='letter'?o:'');f.appendChild(b)});return}
-  f.classList.remove('still');for(let i=0;i<3;i++)setTimeout(spawn,i*450);spawnT=setInterval(spawn,1100)};
+  if(calm()){f.classList.add('still');f.style.display='flex';shuffle([q.ans,...q.pool.filter(x=>x!==q.ans).slice(0,3)]).forEach(o=>{const b=document.createElement('button');b.className='balloon';b.dataset.v=o;b.setAttribute('aria-label',String(o));b.innerHTML=balloonSvg(q.type==='color'?COLORS[o]:pick(BCOL),q.type==='letter'?o:'');f.appendChild(b)});return}
+  f.style.display='block';f.classList.remove('still');for(let i=0;i<3;i++)setTimeout(spawn,i*450);spawnT=setInterval(spawn,1100)};
 $('field').addEventListener('pointerdown',e=>{const b=e.target.closest('.balloon');if(!b||!cur||cur.locked||b.classList.contains('gone'))return;e.preventDefault();
   if(b.dataset.v===String(cur.q.ans)){b.classList.add('gone','popped');clearInterval(spawnT);if(!cur.q.tries)mark(true);reward(b)}
   else{b.classList.add('wob');setTimeout(()=>b.classList.remove('wob'),500);miss(b)}});
@@ -661,12 +664,13 @@ $('again').onclick=()=>{if(cur?.q?.cat)voice(cur.q.cat,cur.q.item,cur.q.v);else 
 $('winHome').onclick=$('bookHome').onclick=$('grownHome').onclick=()=>go('home');
 $('winBook').onclick=$('bookBtn').onclick=showBook;
 $('soundBtn').onclick=()=>{save.sound=!save.sound;if(!save.sound){try{window.speechSynthesis?.cancel()}catch(e){};try{player.pause()}catch(e){}}store();paintTop()};
-$('reset').onclick=()=>{save.stars=0;save.stickers=[];save.wins={};save.skill={};paintProg();store();paintTop();renderGames();$('reset').textContent='All reset'};
+let resetArm=0;
+$('reset').onclick=()=>{if(Date.now()-resetArm>4000){resetArm=Date.now();$('reset').textContent='Tap again to reset everything';return}resetArm=0;save.stars=0;save.stickers=[];save.wins={};save.skill={};paintProg();store();paintTop();renderGames();$('reset').textContent='All reset'};
 
 // grown-up gate: press and hold 2 seconds
 {const b=$('grownBtn'),bar=b.querySelector('b');let t0,raf;
  const stop=()=>{cancelAnimationFrame(raf);bar.style.width='0'};
- const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2000);bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(tick);else{stop();const open=()=>{$('reset').textContent='Reset stars and stickers';paintLock();paintProg();paintVoice();go('grown')};save.locked?openPad('unlock',open):open()}};
+ const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2000);bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(tick);else{stop();const open=()=>{resetArm=0;$('reset').textContent='Reset stars and stickers';paintLock();paintProg();paintVoice();go('grown')};save.locked?openPad('unlock',open):open()}};
  b.addEventListener('pointerdown',e=>{e.preventDefault();t0=performance.now();tick()});
  ['pointerup','pointerleave','pointercancel'].forEach(x=>b.addEventListener(x,stop));
  b.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){t0=performance.now();tick()}});
@@ -690,7 +694,7 @@ const paintProg=()=>{const w=save.wins||{},sk=save.skill||{};
   weak.sort((a,b)=>b[2]-a[2]);
   $('practice').textContent=weak.length?'Worth practicing: '+weak.slice(0,5).map(([t,k])=>`${k} (${t})`).join(', ')+'.':'Nothing to practice yet. Missed answers will show up here.'};
 // ---------- lock mode ----------
-const VERSION='Update 10.2';
+const VERSION='Update 10.3';
 $('ver').textContent=VERSION;
 $('resumeArt').innerHTML=bunbun();
 let toastT;
@@ -769,7 +773,7 @@ if(save.locked){trap();if(fsOK())showResume()}
 // keep game in progress across page refreshes
 const h=window.claude?.hot;
 h?.snapshot?.(()=>({cur,screen:screens.find(s=>$(s).style.display==='block')}));
-const boot=d=>{paintTop();if(d?.cur?.q?.cat){cur=d.cur;cur.keep=true;ask();go('play')}else go('home')};
+const boot=d=>{paintTop();const c=d?.cur;if(c?.q?.cat&&GAMES.some(g=>g.id===c.game)&&(c.round|0)<ROUNDS){cur=c;cur.q.cards?.forEach(x=>{if(!x.done)x.up=false});cur.keep=true;ask();go('play')}else{cur=null;go('home')}};
 h?.ready?h.ready(boot):boot(h?.data??{});
 }
 </script>
