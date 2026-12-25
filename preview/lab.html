@@ -10,7 +10,7 @@ async function make(src,c){const t=await(await fetch(src+'index.html?'+Date.now(
  {const m=window.matchMedia.bind(window);window.matchMedia=q=>{const r=m(q);const v=/reduced-motion/.test(q)?${!!c.calm}:/color-scheme/.test(q)?${c.theme==='dark'}:/coarse/.test(q)?${!!c.coarse}:null;return v===null?r:{matches:v,addEventListener(){}}}}
  ${c.nogl?"{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}}":''}
  ${c.nocanvas?"HTMLCanvasElement.prototype.getContext=()=>null;":''}<\/script>`;
- const d=f.contentDocument;d.open();d.write(t.replace('<head>',()=>`<head>`+hook).replace('<html lang="en">',`<html lang="en" ${c.theme?`data-theme=${c.theme}`:''}>`));d.close();return f}
+ const d=f.contentDocument;d.open();d.write(t.replace('<head>',()=>`<head>`+hook).replace('<html lang="en">',`<html lang="en" ${c.theme?`data-theme=${c.theme}`:''}>`));d.close();if(c.bg){await wait(400);const i=f.contentDocument.createElement('img');i.className='scene';i.src='preview/'+c.bg+'.jpg';f.contentDocument.querySelector('.sky').appendChild(i);f.contentDocument.documentElement.classList.add('gl')}return f}
 const $=(f,s)=>f.contentDocument.querySelector(s),$$=(f,s)=>[...f.contentDocument.querySelectorAll(s)];
 const vis=(f,id)=>$(f,'#'+id).style.display==='block';
 async function step(f,wrong){const w=f.contentWindow,b=$(f,'#q b')?.textContent?.replace(/"/g,'');
