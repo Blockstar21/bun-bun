@@ -192,15 +192,15 @@ html.locked,html.locked body{overscroll-behavior:none}
 .sky .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gl .sky svg{display:none}
 .sky .bank{display:none;position:absolute;bottom:0;width:clamp(38px,8vh,64px)}
-.gl .sky .bank{display:block}.sky .bank svg{display:block;width:100%;height:auto;overflow:visible}
+.gl .sky .bank{display:block;z-index:1}.sky .bank svg{display:block;width:100%;height:auto;overflow:visible}
 svg[data-done]{overflow:visible}
 .game svg[data-done],.show .cnt svg[data-done]{filter:none}
-.bubble,.show,.opt,.pill,.big,.pad,#grown .card,.card3 .front,.st{background-image:var(--tex),var(--lit);box-shadow:var(--rim),var(--sh-near),var(--sh-far)}
+.bubble,.show,.opt,.pill,.big,.pad,#grown .card,.card3 .front,.st{background-image:var(--tex),var(--lit);background-size:170px,auto;box-shadow:var(--rim),var(--sh-near),var(--sh-far)}
 .pill,.big{box-shadow:var(--rim),var(--sh-near),4px 7px 14px light-dark(rgba(43,33,64,.18),rgba(0,0,0,.4))}
 .big:not(.alt){--rim:inset 1.5px 2px 1px rgba(255,255,255,.5),inset -2px -5px 10px rgba(0,30,50,.22);--lit:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,0) 45%,rgba(0,30,50,.12))}
 .st{background:var(--tex),linear-gradient(150deg,rgba(255,255,255,.4),rgba(255,255,255,0) 40%),linear-gradient(180deg,light-dark(#d8f0ff,#2a2f66) 0 56%,light-dark(#bfe8a6,#2b4b52) 66%)!important;box-shadow:var(--rim),var(--sh-near),var(--sh-far)}
 .st.gold{box-shadow:var(--rim),0 0 0 4px #ffc61a,0 0 26px 4px rgba(255,198,26,.55)!important}
-.game{background-image:var(--tex),radial-gradient(120% 90% at 22% 6%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),linear-gradient(155deg,rgba(255,255,255,.08) 30%,rgba(43,20,80,.24))!important;box-shadow:inset 2px 3px 2px rgba(255,255,255,.55),inset -3px -7px 14px rgba(43,20,80,.24),var(--sh-near),var(--sh-far)}
+.game{background-image:var(--tex),radial-gradient(120% 90% at 22% 6%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),linear-gradient(155deg,rgba(255,255,255,.08) 30%,rgba(43,20,80,.24))!important;background-size:170px,auto,auto!important;box-shadow:inset 2px 3px 2px rgba(255,255,255,.55),inset -3px -7px 14px rgba(43,20,80,.24),var(--sh-near),var(--sh-far)}
 .game:active{box-shadow:inset 2px 3px 2px rgba(255,255,255,.4),inset -3px -7px 14px rgba(43,20,80,.24),var(--sh-near)}
 .game::after{display:none}
 .game{text-shadow:0 1px 2px rgba(43,20,80,.45)}
@@ -417,7 +417,7 @@ const FX=(()=>{
       a=c}
     return a};
   // roughness, noise depth, shine, rim light, light through thin parts, shade colour
-  const MAT={plush:{r:.82,n:1.5,s:.16,f:.5,t:.55,emb:.5,lo:[.60,.60,.80]},gloss:{r:.26,n:.12,s:.75,f:.6,t:.6,emb:.15,lo:[.62,.60,.72]},clay:{r:.5,n:.45,s:.34,f:.45,t:.35,emb:.2,lo:[.62,.60,.72]}};
+  const MAT={plush:{r:.86,n:3.6,s:.13,f:.42,t:.55,emb:.5,lo:[.60,.60,.80]},gloss:{r:.26,n:.12,s:.75,f:.6,t:.6,emb:.15,lo:[.62,.60,.72]},clay:{r:.5,n:.32,s:.34,f:.45,t:.35,emb:.2,lo:[.62,.60,.72]}};
   const fromSvg=s=>new Promise((res,rej)=>{const vb=s.match(/viewBox="0 0 (\S+) (\S+)"/),W=+vb[1],H=+vb[2],i=new Image();
     let t=s.replace('<svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${W*4}" height="${H*4}"`);
     if(t.includes('url(#'))t=t.replace(/>/,`><defs>${document.querySelector('svg defs').innerHTML}</defs>`);
@@ -474,7 +474,7 @@ const FX=(()=>{
   // paper grain for cards and buttons: the same noise, lit by the same sun
   const paper=async()=>{if(!ok)return;maps();const c=mk(N,N),x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
     for(let y=0;y<N;y++)for(let X=0;X<N;X++){const i=y*N+X,g=(a,b)=>fine[((y+b)&255)*N+((X+a)&255)]*.7+soft[((y+b)&255)*N+((X+a)&255)]*.55,v=(g(1,0)-g(-1,0))*.5+(g(0,1)-g(0,-1))*.62;
-      d[i*4]=d[i*4+1]=d[i*4+2]=v>0?255:40;d[i*4+3]=255*cl(Math.abs(v)*(v>0?1.1:.42),0,v>0?.32:.07)}
+      d[i*4]=d[i*4+1]=d[i*4+2]=v>0?255:40;d[i*4+3]=255*cl(Math.abs(v)*(v>0?.62:.26),0,v>0?.2:.045)}
     x.putImageData(im,0,0);try{document.documentElement.style.setProperty('--tex',`url(${await urlOf(c)})`)}catch(e){}};
   return{lit,paper,sceneTexture,get ok(){return ok},idle:f=>{const t=()=>queue.length||busy?setTimeout(t,200):f();t()}}})();
 // ---------- living meadow ----------

@@ -33,4 +33,5 @@ async function act(f,a){const k=a.split(':')[0],v=a.slice(k.length+1);
 document.getElementById('go').onclick=async()=>{o.textContent='';document.getElementById('f').innerHTML='';const c=JSON.parse(document.getElementById('c').value);
  try{const run=async x=>{const f=await make(x.src||c.src,{...c,...x});for(const a of [...(c.do||[]),...(x.do||[])])await act(f,a)};
  if(c.seq)for(const x of c.frames)await run(x);else{const ps=[];for(const x of c.frames){ps.push(run(x));await wait(c.gap||300)}await Promise.all(ps)}log('DONE')}catch(e){log('FAIL '+e.stack)}};
+document.getElementById('c').onkeydown=e=>{if(e.key==='Enter')document.getElementById('go').click()};
 </script>
