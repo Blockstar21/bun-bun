@@ -27,7 +27,7 @@ async function act(f,a){const k=a.split(':')[0],v=a.slice(k.length+1);
  if(k==='grown'){const b=$(f,'#grownBtn'),W=f.contentWindow;b.dispatchEvent(new W.PointerEvent('pointerdown',{bubbles:true}));await wait(2400);b.dispatchEvent(new W.PointerEvent('pointerup',{bubbles:true}))}
  if(k==='fps')log(f.width+'x'+f.height,v||'',await fps(f));if(k==='flip')$$(f,'.card3').slice(0,+v).forEach(c=>c.classList.add('up'));
  if(k==='state')log('state',{fx:f.contentDocument.documentElement.dataset.fx,cls:f.contentDocument.documentElement.className,lit:$$(f,'svg[data-done]').length,wait:$$(f,'svg[data-lit]').length,save:localStorage.getItem('blickie-v1'),ver:$(f,'#ver').textContent,over:f.contentDocument.documentElement.scrollWidth>f.contentWindow.innerWidth,scr:['home','play','win','book','grown'].filter(x=>vis(f,x))});
- if(k==='text')log(v,$(f,v)?.textContent);if(k==='win')await(async()=>{$(f,`.game[data-g=${v}]`).click();await wait(300);for(let i=0;i<30&&!vis(f,'win');i++){if(vis(f,'play'))await step(f,false);await wait(1400)}})();if(k==='css')log(v,f.contentWindow.getComputedStyle($(f,v)).display);
+ if(k==='text')log(v,$(f,v)?.textContent);if(k==='win')await(async()=>{$(f,`.game[data-g=${v}]`).click();await wait(300);for(let i=0;i<30&&!vis(f,'win');i++){if(vis(f,'play'))await step(f,false);await wait(1400)}})();if(k==='rm')f.remove();if(k==='css')log(v,f.contentWindow.getComputedStyle($(f,v)).display);
  if(k==='type')for(const c of v){$(f,`#keys [data-k="${c}"]`).click();await wait(60)}
  if(k==='err')log('errors',f.contentWindow.__e)}
 document.getElementById('go').onclick=async()=>{o.textContent='';document.getElementById('f').innerHTML='';const c=JSON.parse(document.getElementById('c').value);

@@ -423,7 +423,8 @@ const FX=(()=>{
     let t=s.replace('<svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${W*4}" height="${H*4}"`);
     if(t.includes('url(#'))t=t.replace(/>/,`><defs>${document.querySelector('svg defs').innerHTML}</defs>`);
     i.onload=()=>res({i,W,H});i.onerror=rej;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t)});
-  const urlOf=c=>new Promise((res,rej)=>c.toBlob(b=>{if(!b)return rej();const u=URL.createObjectURL(b),t=new Image();t.onload=()=>res(u);t.onerror=()=>{try{res(c.toDataURL())}catch(e){rej(e)}};t.src=u},'image/png'));
+  const loads=u=>new Promise((res,rej)=>{const t=new Image();t.onload=()=>res(u);t.onerror=rej;t.src=u});
+  const urlOf=async c=>{const b=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(),'image/png'));try{return await loads(URL.createObjectURL(b))}catch(e){return loads(c.toDataURL())}};
   const bake=async(svg,o)=>{maps();const m=MAT[o.m||'plush'];let art,W=100,H=100;
     if(o.draw){await document.fonts?.load?.('800 80px "Baloo 2"')}else({i:art,W,H}=await fromSvg(svg));
     const px=o.px??.13,py=o.py??.1,TW=W*(1+2*px),TH=H*(1+2*py),k=(o.S||300)/Math.max(TW,TH),w=Math.round(TW*k),h=Math.round(TH*k),hw=w>>1,hh=h>>1;
