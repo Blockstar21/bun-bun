@@ -221,6 +221,7 @@ svg[data-done]{overflow:visible}
 .field.still .balloon{position:relative}
 .opt svg[data-done]{width:84%;height:84%}
 header h1{text-shadow:0 0 3px #2f5fb8,0 1px 2px #2f5fb8,0 3px 0 #2f5fb8,0 7px 14px rgba(20,40,110,.35)}
+.dots i path{stroke:light-dark(rgba(43,33,64,.3),rgba(210,215,255,.6))}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-width:190px}header h1{font-size:30px}.ask svg{width:70px}.ask .bubble{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -472,9 +473,9 @@ const FX=(()=>{
     else{const at=queue.findIndex(j=>j.id===id);if(at>0)queue.unshift(queue.splice(at,1)[0])}
     return plain.replace('<svg',`<svg data-lit="${id}"${over?` data-over="${over}"`:''}`)};
   // paper grain for cards and buttons: the same noise, lit by the same sun
-  const paper=async()=>{if(!ok)return;maps();const c=mk(N,N),x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
+  const paper=async night=>{if(!ok)return;maps();const c=mk(N,N),x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
     for(let y=0;y<N;y++)for(let X=0;X<N;X++){const i=y*N+X,g=(a,b)=>fine[((y+b)&255)*N+((X+a)&255)]*.7+soft[((y+b)&255)*N+((X+a)&255)]*.55,v=(g(1,0)-g(-1,0))*.5+(g(0,1)-g(0,-1))*.62;
-      d[i*4]=d[i*4+1]=d[i*4+2]=v>0?255:40;d[i*4+3]=255*cl(Math.abs(v)*(v>0?.62:.26),0,v>0?.2:.045)}
+      d[i*4]=d[i*4+1]=d[i*4+2]=v>0?255:40;d[i*4+3]=255*cl(Math.abs(v)*(v>0?(night?.1:.62):(night?.5:.26)),0,v>0?(night?.05:.2):(night?.16:.045))}
     x.putImageData(im,0,0);try{document.documentElement.style.setProperty('--tex',`url(${await urlOf(c)})`)}catch(e){}};
   return{lit,paper,sceneTexture,get ok(){return ok},idle:f=>{const t=()=>queue.length||busy?setTimeout(t,200):f();t()}}})();
 // ---------- living meadow ----------
@@ -530,7 +531,7 @@ vec3 land(vec2 q,out float z){
   vec2 cu=vec2(q.x*.42-T*.0035,q.y*1.05+.13);float k=nz(cu).r,cv=smoothstep(.50,.70,k)*smoothstep(.50,.66,q.y);
   float cs=clamp(.62+(k-nz(cu+vec2(-.022,.034)).r)*3.4,0.,1.);
   c=mix(c,mix(dn(vec3(.74,.84,.97),vec3(.16,.16,.34)),dn(vec3(1.02,1.,.98),vec3(.36,.38,.62)),cs),cv*.9);
-  float mr=mix(.074,.050,night),dk=smoothstep(mr,mr-.007,sd);
+  float mr=mix(.074,.041,night),dk=smoothstep(mr,mr-.007,sd);
   c=mix(c,dn(vec3(1.,.90,.50),vec3(.93,.90,.78)*(.86+.2*nz(q*5.).r)),dk);emis=max(emis*(1.-cv),dk*mix(1.,.45,night));
   float t3=h3(q.x);
   if(q.y<t3+px){vec3 b=c;z=.8;emis=0.;c=hill(q,t3,.14*cos(q.x*4.+1.)+.18*cos(q.x*9.+2.),vec3(.62,.82,.58),.8,1.3);c*=1.-.30*exp(-max(q.y-h2(q.x),0.)*34.);c=mix(b,c,smoothstep(t3+px,t3-px,q.y));}
@@ -1080,9 +1081,9 @@ FX.lit(STAR,{m:'gloss',S:150,glow:1,px:.28,py:.28,done:im=>{goldStar=im;const r=
   const s=$('stars').parentNode.querySelector('svg');s.setAttribute('viewBox','0 0 24 24');s.style.overflow='visible';s.innerHTML=im}});
 {const F=c=>`<svg viewBox="0 0 60 100" aria-hidden="true"><path d="M30 98Q27 74 30 46" stroke="#3f9a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M29 82q-18-4-21-19 17 1 21 19zM30 74q15-5 18-18-16 2-18 18z" fill="#56b35c"/>${[0,72,144,216,288].map(a=>`<ellipse cx="30" cy="17" rx="10" ry="14" fill="${c}" transform="rotate(${a} 30 32)"/>`).join('')}<circle cx="30" cy="32" r="9" fill="#ffd23f"/></svg>`;
  for(const[c,x,k]of[['#ff8fb0','left:1%',1],['#ffffff','left:9%',.72],['#b28cff','right:10%',.78],['#ffb43a','right:1.5%',1.05]]){const d=document.createElement('div');d.className='bank';d.style.cssText=x+`;transform-origin:50% 100%;transform:scale(${k})`;d.innerHTML=FX.lit(F(c),{m:'clay',S:260,proj:1,px:.3});document.querySelector('.sky').appendChild(d)}}
-setTimeout(()=>{FX.paper();meadow.begin();
-  matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',reglyph);
-  new MutationObserver(()=>{meadow.wake();reglyph()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+setTimeout(()=>{FX.paper(meadow.dark());meadow.begin();
+  matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{FX.paper(meadow.dark());reglyph()});
+  new MutationObserver(()=>{FX.paper(meadow.dark());meadow.wake();reglyph()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   // get the pictures the games will need ready while the child is choosing
   FX.idle(()=>{['cheer','think'].forEach(bunbun);ANIMALS.forEach(a=>animalSvg(a[0]));COUNTERS.forEach(countSvg);Object.values(COLORS).forEach(colorBlob);[...BCOL,...Object.values(COLORS)].forEach(c=>balloonSvg(c));friends.forEach(friendSvg)})},60);
 }
