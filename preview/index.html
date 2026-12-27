@@ -4,6 +4,7 @@
 // temporary test page: shows one build of the game in several phone sizes
 const P=new URLSearchParams(location.search),V=P.get('v')||'main',sizes=(P.get('s')||'568x232,667x331').split(','),G=(P.get('g')||'home').split(','),lock=P.get('lock'),inset=P.get('inset'),wins=+(P.get('wins')||0),dk=P.get('dark'),rm=P.get('still');
 if(!/^[\w./-]+$/.test(V))throw 1;
+if(P.get('clean'))document.head.insertAdjacentHTML('beforeend','<style>body{background:#fff;overflow:hidden}pre,body>b{display:none!important}iframe{border-radius:18px}</style>');
 const wait=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{await wait(4000);let h=await(await fetch(`https://raw.githubusercontent.com/blockstar21/bun-bun/${V}/index.html`)).text();
  const w={};['letters','count','colors','shapes','balloons','animals','memory'].forEach(k=>w[k]=wins);
