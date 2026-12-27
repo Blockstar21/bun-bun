@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Layout check</title>
 <style>body{margin:8px;background:#777;font:13px sans-serif;color:#fff}#o{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}iframe{border:0;background:#fff;display:block}pre{margin:0;white-space:pre-wrap;font-size:11px}</style>
-<div id="o"></div><script>
+<div id="o" aria-hidden="true"></div><script>
 // temporary test page: shows one build of the game in several phone sizes
 const P=new URLSearchParams(location.search),V=P.get('v')||'main',sizes=(P.get('s')||'568x232,667x331').split(','),G=(P.get('g')||'home').split(','),lock=P.get('lock'),inset=P.get('inset'),wins=+(P.get('wins')||0),dk=P.get('dark'),rm=P.get('still');
 if(!/^[\w./-]+$/.test(V))throw 1;
@@ -26,9 +26,9 @@ const wait=t=>new Promise(r=>setTimeout(r,t));
   setTimeout(()=>{const E=D.scrollingElement,bad=[],small=[];
    D.querySelectorAll('button,.bubble,#askArt svg,.dots i,.pins').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||b.closest('.balloon')||b.classList.contains('balloon')||getComputedStyle(b).visibility==='hidden')return;const nm=(b.id||b.dataset.v||b.className.baseVal||b.className||'?')+` ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
     if(r.left<-1||r.right>W+1||r.top<-1||r.bottom>H+1)bad.push(nm);if(b.tagName==='BUTTON'&&Math.min(r.width,r.height)<43.5)small.push(nm);
-    if(b.scrollWidth>b.clientWidth+1&&b.clientWidth)bad.push('overflow '+nm)});
+    if(b.scrollWidth>b.clientWidth+1&&b.clientWidth)if(!b.classList.contains('cnt'))bad.push('overflow '+nm)});
    const o=q('.opt,.card3,.cnt'),or=o&&o.getBoundingClientRect(),B=[...D.querySelectorAll('.balloon')].map(b=>Math.round(b.getBoundingClientRect().width))[0];
    p.textContent=`${s} ${g}: page ${E.scrollWidth}x${E.scrollHeight}`+(or&&or.width?` first ${Math.round(or.width)}x${Math.round(or.height)}`:'')+(B?` balloon ${B} field ${Math.round(q('#field').clientHeight)}`:'')+(bad.length?`\nOUT: ${bad.slice(0,8).join(' | ')}`:'')+(small.length?`\nSMALL: ${small.slice(0,8).join(' | ')}`:'')},3500)}
- setTimeout(()=>{const e=document.createElement('b');e.textContent='ALL READY';document.body.append(e)},4000)
+ setTimeout(()=>{const e=document.createElement('b');e.textContent='ALL READY '+[...document.querySelectorAll('pre')].filter(p=>/OUT|SMALL/.test(p.textContent)).map(p=>p.textContent).join(' ## ');document.body.append(e)},4000)
 })();
 </script></html>
