@@ -7,7 +7,7 @@ if(!/^[\w./-]+$/.test(V))throw 1;
 const wait=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{await wait(4000);let h=await(await fetch(`https://raw.githubusercontent.com/blockstar21/bun-bun/${V}/index.html`)).text();
  const w={};['letters','count','colors','shapes','balloons','animals','memory'].forEach(k=>w[k]=wins);
- const pre=`<base href="/bun-bun/"><script>localStorage.setItem('blickie-v1',JSON.stringify({stars:128,stickers:['letters','count','animals'],sound:false,wins:${JSON.stringify(w)},pin:'1234',locked:false}));${rm?"{const m=matchMedia.bind(window);window.matchMedia=q=>/reduced/.test(q)?{matches:true,addEventListener(){}}:m(q)}":''}<\/script>`;
+ const pre=`<base href="/bun-bun/"><script>localStorage.setItem('blickie-v1',JSON.stringify({stars:128,stickers:['letters','count','animals'],sound:false,wins:${JSON.stringify(w)},pin:${P.get('nopin')?"''":"'1234'"},locked:false}));${rm?"{const m=matchMedia.bind(window);window.matchMedia=q=>/reduced/.test(q)?{matches:true,addEventListener(){}}:m(q)}":''}<\/script>`;
  h=h.replace('<head>','<head>'+pre);
  h=h.replace('</head>',`<style>${inset?`:root{--sl:${inset.split('-')[0]}px!important;--sr:${inset.split('-')[1]}px!important;--sb:${inset.split('-')[2]}px!important}`:''}html{scrollbar-width:none}</style></head>`);
  if(dk)h=h.replace('<html','<html data-theme="dark"');
@@ -15,6 +15,15 @@ const wait=t=>new Promise(r=>setTimeout(r,t));
   await new Promise(r=>{f.onload=r;f.srcdoc=h});const D=f.contentDocument,q=x=>D.querySelector(x);await wait(500);
   if(lock){D.documentElement.classList.add('locked')}
   const[k,n]=g.split(':');
+  if(k==='offer'){if(n)q('#offer details').open=true}
+  else if(k==='lockflow'){const w=f.contentWindow,out=[];const tap=c=>[...c].forEach(x=>q(`[data-k="${x}"]`).click());const on=x=>q(x).classList.contains('on');
+   out.push('offer '+on('#offer'));q('#offerYes').click();
+   if(on('#padModal')){tap('5678');await wait(250);tap('5678');await wait(250)}
+   out.push('locked '+D.documentElement.classList.contains('locked')+' saved '+localStorage.getItem('blickie-v1').match(/"pin.*/)[0]);
+   q('#lockBadge').click();tap('0000');await wait(250);out.push('wrong code keeps lock '+D.documentElement.classList.contains('locked'));
+   tap(JSON.parse(localStorage.getItem('blickie-v1')).pin);await wait(250);out.push('unlocked '+!D.documentElement.classList.contains('locked'));
+   f.dataset.note=out.join(', ')}
+  else q('#offerNo')?.click();
   if(k==='book')q('#bookBtn').click();
   else if(k==='grown'){D.getElementById('home').style.display='none';D.getElementById(k).style.display='block';D.documentElement.dataset.screen=k}
   else if(k==='win'){const G0=n||'animals';q(`[data-g=${G0}]`).click();const PD=()=>new f.contentWindow.PointerEvent('pointerdown',{bubbles:true,cancelable:true});let seen={};
@@ -23,6 +32,7 @@ const wait=t=>new Promise(r=>setTimeout(r,t));
     else if(G0==='balloons'){const want=q('#q b').textContent,b=[...D.querySelectorAll('.balloon:not(.gone)')].find(x=>x.dataset.v===want);if(b)b.dispatchEvent(PD());await wait(400)}
     else{const b=q('.opt:not(.bad):not(.good)');if(b&&!q('.opt.good'))b.click();await wait(q('.opt.good')?1200:80)}}
    await wait(3000)}
+  else if(k==='offer'||k==='lockflow'||k==='relock');
   else if(k==='pad'||k==='math'){q('#pinSet').click();if(k==='math')q('#forgot').click()}
   else if(k==='resume')q('#resume').classList.add('on');
   else if(k!=='home'){q(`[data-g=${k}]`).click();if(n)for(let i=0;i<600&&q('#show').children.length!=n;i++){q('#back').click();q(`[data-g=${k}]`).click()}}
@@ -30,11 +40,11 @@ const wait=t=>new Promise(r=>setTimeout(r,t));
   if(k==='count')D.querySelectorAll('.cnt').forEach((c,i)=>i<3&&c.click());
   if(P.get('scroll')){await wait(300);f.contentWindow.scrollTo(0,99999)}
   setTimeout(()=>{const E=D.scrollingElement,bad=[],small=[];
-   D.querySelectorAll('button,.bubble,#askArt svg,.dots i,.pins').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||b.closest('.balloon')||b.classList.contains('balloon')||getComputedStyle(b).visibility==='hidden')return;const nm=(b.id||b.dataset.v||b.className.baseVal||b.className||'?')+` ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
+   D.querySelectorAll('button,.bubble,#askArt svg,.dots i,.pins').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||b.closest('.balloon')||b.classList.contains('balloon')||getComputedStyle(b).visibility==='hidden')return;if(b.closest('main')&&q('.modal.on'))return;const nm=(b.id||b.dataset.v||b.className.baseVal||b.className||'?')+` ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
     if(r.left<-1||r.right>W+1||r.top<-1||r.bottom>H+1)bad.push(nm);if(b.tagName==='BUTTON'&&Math.min(r.width,r.height)<43.5)small.push(nm);
     if(b.scrollWidth>b.clientWidth+1&&b.clientWidth)if(!b.classList.contains('cnt'))bad.push('overflow '+nm)});
    const sv=JSON.parse(localStorage.getItem('blickie-v1'));const o=q('.opt,.card3,.cnt'),or=o&&o.getBoundingClientRect(),B=[...D.querySelectorAll('.balloon')].map(b=>Math.round(b.getBoundingClientRect().width))[0];
-   p.textContent=`${s} ${g}: stars ${sv.stars} stickers ${sv.stickers.length} pin ${sv.pin} page ${E.scrollWidth}x${E.scrollHeight}`+(or&&or.width?` first ${Math.round(or.width)}x${Math.round(or.height)}`:'')+(B?` balloon ${B} field ${Math.round(q('#field').clientHeight)}`:'')+(bad.length?`\nOUT: ${bad.slice(0,8).join(' | ')}`:'')+(small.length?`\nSMALL: ${small.slice(0,8).join(' | ')}`:'')},3500)}
+   p.textContent=(q('#offer.on')?'(offer card up) ':'')+`${s} ${g}: stars ${sv.stars} stickers ${sv.stickers.length} pin ${sv.pin} page ${E.scrollWidth}x${E.scrollHeight}`+(f.dataset.note?' ['+f.dataset.note+'] ':'')+(or&&or.width?` first ${Math.round(or.width)}x${Math.round(or.height)}`:'')+(B?` balloon ${B} field ${Math.round(q('#field').clientHeight)}`:'')+(bad.length?`\nOUT: ${bad.slice(0,8).join(' | ')}`:'')+(small.length?`\nSMALL: ${small.slice(0,8).join(' | ')}`:'')},3500)}
  setTimeout(()=>{const e=document.createElement('b');e.textContent='ALL READY '+[...document.querySelectorAll('pre')].filter(p=>/OUT|SMALL/.test(p.textContent)).map(p=>p.textContent).join(' ## ');document.body.append(e)},4000)
 })();
 </script></html>
