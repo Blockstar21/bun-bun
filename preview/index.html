@@ -5,11 +5,11 @@
 const P=new URLSearchParams(location.search),V=P.get('v')||'main',sizes=(P.get('s')||'568x232,667x331').split(','),G=(P.get('g')||'home').split(','),lock=P.get('lock'),inset=P.get('inset'),wins=+(P.get('wins')||0),dk=P.get('dark'),rm=P.get('still');
 if(!/^[\w./-]+$/.test(V))throw 1;
 const wait=t=>new Promise(r=>setTimeout(r,t));
-(async()=>{let h=await(await fetch(`https://raw.githubusercontent.com/blockstar21/bun-bun/${V}/index.html`)).text();
+(async()=>{await wait(4000);let h=await(await fetch(`https://raw.githubusercontent.com/blockstar21/bun-bun/${V}/index.html`)).text();
  const w={};['letters','count','colors','shapes','balloons','animals','memory'].forEach(k=>w[k]=wins);
  const pre=`<base href="/bun-bun/"><script>localStorage.setItem('blickie-v1',JSON.stringify({stars:128,stickers:['letters','count','animals'],sound:false,wins:${JSON.stringify(w)},pin:'1234',locked:false}));${rm?"{const m=matchMedia.bind(window);window.matchMedia=q=>/reduced/.test(q)?{matches:true,addEventListener(){}}:m(q)}":''}<\/script>`;
  h=h.replace('<head>','<head>'+pre);
- h=h.replace('</head>',`<style>${inset?`:root{--sl:${inset.split('-')[0]}px!important;--sr:${inset.split('-')[1]}px!important;--sb:${inset.split('-')[2]}px!important}`:''}</style></head>`);
+ h=h.replace('</head>',`<style>${inset?`:root{--sl:${inset.split('-')[0]}px!important;--sr:${inset.split('-')[1]}px!important;--sb:${inset.split('-')[2]}px!important}`:''}html{scrollbar-width:none}</style></head>`);
  if(dk)h=h.replace('<html','<html data-theme="dark"');
  for(const g of G)for(const s of sizes){const[W,H]=s.split('x').map(Number),d=document.createElement('div'),f=document.createElement('iframe'),p=document.createElement('pre');f.width=W;f.height=H;d.style.width=W+'px';d.append(f,p);document.getElementById('o').append(d);
   await new Promise(r=>{f.onload=r;f.srcdoc=h});const D=f.contentDocument,q=x=>D.querySelector(x);await wait(500);
