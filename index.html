@@ -315,11 +315,11 @@ main{padding:0 var(--pr) calc(16px + var(--sb)) var(--pl);max-width:none}
 #resume .pad{width:min(480px,100%);max-width:none;display:grid;grid-template:1fr auto auto 1fr/minmax(0,.7fr) minmax(0,1fr);column-gap:18px;align-items:center}
 #resumeArt{grid-area:1/1/5/2}#resume svg{display:block;margin:auto;width:min(150px,calc(var(--H) - 90px))}
 #resume h3{grid-area:2/2}#resume .row{grid-area:3/2;margin-top:8px}#resume .link{grid-area:4/2;justify-self:center;align-self:start;margin:2px 0 0}
-#offer .pad{width:min(700px,100%);display:grid;grid-template:1fr auto auto auto 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:20px}
+#offer .pad{width:min(700px,100%);display:grid;grid-template:auto auto 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:20px;padding:12px 18px}
 #offerArt{display:none}
-#offerTitle{grid-area:2/1;font-size:22px}#offerTxt{grid-area:3/1;line-height:1.25}
-#offer .row{grid-area:4/1;margin-top:10px;gap:8px;align-items:center}#offer .row .big{width:min(100%,240px);min-height:44px;padding:4px 14px}
-#offerPhone{grid-area:1/2/6/3;align-self:center;margin:0}#offerPhone p{margin:0}
+#offerTitle{grid-area:1/1;font-size:24px}#offerTxt{grid-area:2/1;line-height:1.25}
+#offer .row{grid-area:3/1;align-self:start;margin-top:12px;gap:9px;align-items:center}#offer .row .big{width:min(100%,240px);min-height:44px;padding:4px 14px}
+#offerPhone{grid-area:1/2/4/3;align-self:center;margin:0}#offer summary{font-size:15px}#offerPhone p{margin:0}
 }
 </style>
 </head>
@@ -467,7 +467,7 @@ main{padding:0 var(--pr) calc(16px + var(--sb)) var(--pl);max-width:none}
 <div class="modal" id="offer" role="dialog" aria-modal="true" aria-labelledby="offerTitle" tabindex="-1">
   <div class="pad">
     <div id="offerArt" aria-hidden="true"></div>
-    <h3 id="offerTitle">Grown-ups: turn on Lock mode?</h3>
+    <h3 id="offerTitle">Turn on Lock mode?</h3>
     <p id="offerTxt"></p>
     <div class="row"><button class="big" id="offerYes">Turn on Lock mode</button><button class="big alt" id="offerNo">Not now</button></div>
     <div id="offerPhone"><p>A web page can't block the home swipe or stop the browser from being closed. Your phone's own lock can:</p></div>
@@ -1176,7 +1176,7 @@ $('resumeGo').onclick=()=>{$('resume').classList.remove('on');trap();enterFS()};
 $('resumeUnlock').onclick=()=>{$('resume').classList.remove('on');openPad('unlock',lockOff)};
 // offer Lock mode to the grown-up each time the game is opened unlocked
 const closeOffer=()=>$('offer').classList.remove('on');
-const showOffer=()=>{if(save.locked)return;$('offerTxt').textContent=`It keeps little ones in the game until you enter ${save.pin?'your':'a'} 4-digit code.${save.pin?'':' You pick the code next.'}`;
+const showOffer=()=>{if(save.locked)return;$('offerTxt').textContent=`Grown-ups: this keeps little ones in the game until you enter ${save.pin?'your 4-digit code':'a 4-digit code you choose'}.`;
   $('offerArt').innerHTML=bunbun();
   if(!$('offerPhone').querySelector('details')){const ua=navigator.userAgent,[ios,andr]=$('lockCard').querySelectorAll('details'),droid=/android/i.test(ua),apple=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
     (droid?[andr]:apple?[ios]:[ios,andr]).forEach(x=>{const c=x.cloneNode(true);c.open=false;$('offerPhone').appendChild(c)})}
