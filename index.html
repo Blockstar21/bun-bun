@@ -262,8 +262,9 @@ svg.rg{overflow:visible}
 .rg .jw{animation:rgJw 5s ease-in-out var(--d,0s) infinite}.rg.cheer .jw{animation-duration:.9s}
 @keyframes rgBr{50%{transform:scale(1.014,.988)}}
 @keyframes rgHd{0%,100%{transform:rotate(-1.6deg)}50%{transform:translateY(1px) rotate(1.6deg)}}
-@keyframes rgEo{0%,93%{opacity:1}94%,97.5%{opacity:0}98.5%,100%{opacity:1}}
-@keyframes rgEc{0%,93%{opacity:0}94%,97.5%{opacity:1}98.5%,100%{opacity:0}}
+.rg .eo{transform-box:fill-box;transform-origin:50% 62%}
+@keyframes rgEo{0%,93%{opacity:1;transform:none}94.4%{opacity:1;transform:scaleY(.1)}94.41%,96.6%{opacity:0;transform:scaleY(.1)}96.61%{opacity:1;transform:scaleY(.1)}98.4%,100%{opacity:1;transform:none}}
+@keyframes rgEc{0%,94.4%{opacity:0}94.41%,96.6%{opacity:1}96.61%,100%{opacity:0}}
 @keyframes rgSw{from{transform:rotate(-2deg)}to{transform:rotate(5deg)}}@keyframes rgSwR{from{transform:rotate(2deg)}to{transform:rotate(-5deg)}}
 @keyframes rgWv{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}@keyframes rgWvR{from{transform:rotate(9deg)}to{transform:rotate(-13deg)}}
 @keyframes rgEr{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-9deg)}71%{transform:rotate(3deg)}76%{transform:rotate(-4deg)}82%{transform:rotate(0)}}
