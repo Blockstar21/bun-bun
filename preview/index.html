@@ -15,7 +15,7 @@ const RAW=`https://raw.githubusercontent.com/blockstar21/bun-bun/${V}/`;const P0
  h=h.replace('<head>','<head>'+pre+(weak?'<script>'+weak+'<\/script>':''));
  h=h.replace('</head>',`<style>${inset?`:root{--sl:${inset.split('-')[0]}px!important;--sr:${inset.split('-')[1]}px!important;--sb:${inset.split('-')[2]}px!important}`:''}html{scrollbar-width:none}</style></head>`);
  if(dk)h=h.replace('<html','<html data-theme="dark"');
- for(const g of G)for(const s of sizes){const[W,H]=s.split('x').map(Number),d=document.createElement('div'),f=document.createElement('iframe'),p=document.createElement('pre');f.width=W;f.name=g;f.height=H;d.style.width=W+'px';d.append(f,p);document.getElementById('o').append(d);
+ const jobs=[];for(const g of G)for(const s of sizes){const job=(async()=>{const[W,H]=s.split('x').map(Number),d=document.createElement('div'),f=document.createElement('iframe'),p=document.createElement('pre');f.width=W;f.name=g;f.height=H;d.style.width=W+'px';d.append(f,p);document.getElementById('o').append(d);
   await new Promise(r=>{f.onload=r;f.srcdoc=h});const D=f.contentDocument,q=x=>D.querySelector(x);await wait(500);
   if(lock){D.documentElement.classList.add('locked')}
   const[k,n]=g.split(':');
@@ -49,7 +49,8 @@ const RAW=`https://raw.githubusercontent.com/blockstar21/bun-bun/${V}/`;const P0
     if(r.left<-1||r.right>W+1||r.top<-1||r.bottom>H+1)bad.push(nm);if(b.tagName==='BUTTON'&&Math.min(r.width,r.height)<43.5)small.push(nm);
     if(b.scrollWidth>b.clientWidth+1&&b.clientWidth)if(!b.classList.contains('cnt'))bad.push('overflow '+nm)});
    const er=f.contentWindow.__err;if(er.length)bad.push('ERR '+er.slice(0,4).join(' ; '));const sv=JSON.parse(localStorage.getItem('blickie-v1'));const o=q('.opt,.card3,.cnt'),or=o&&o.getBoundingClientRect(),B=[...D.querySelectorAll('.balloon')].map(b=>Math.round(b.getBoundingClientRect().width))[0];
-   p.textContent=(q('#offer.on')?'(offer card up) ':'')+`${s} ${g}: stars ${sv.stars} stickers ${sv.stickers.length} pin ${sv.pin} page ${E.scrollWidth}x${E.scrollHeight}`+(f.dataset.note?' ['+f.dataset.note+'] ':'')+(or&&or.width?` first ${Math.round(or.width)}x${Math.round(or.height)}`:'')+(B?` balloon ${B} field ${Math.round(q('#field').clientHeight)}`:'')+(bad.length?`\nOUT: ${bad.slice(0,8).join(' | ')}`:'')+(small.length?`\nSMALL: ${small.slice(0,8).join(' | ')}`:'')},3500)}
+   p.textContent=(q('#offer.on')?'(offer card up) ':'')+`${s} ${g}: stars ${sv.stars} stickers ${sv.stickers.length} pin ${sv.pin} page ${E.scrollWidth}x${E.scrollHeight}`+(f.dataset.note?' ['+f.dataset.note+'] ':'')+(or&&or.width?` first ${Math.round(or.width)}x${Math.round(or.height)}`:'')+(B?` balloon ${B} field ${Math.round(q('#field').clientHeight)}`:'')+(bad.length?`\nOUT: ${bad.slice(0,8).join(' | ')}`:'')+(small.length?`\nSMALL: ${small.slice(0,8).join(' | ')}`:'')},3500)})();jobs.push(job);if(!P.get('par'))await job}
+ await Promise.all(jobs);
  setTimeout(()=>{const e=document.createElement('b');e.textContent='ALL READY '+[...document.querySelectorAll('pre')].filter(p=>/OUT|SMALL/.test(p.textContent)).map(p=>p.textContent).join(' ## ');document.body.append(e)},4000)
 })();
 </script></html>
