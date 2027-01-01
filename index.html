@@ -246,6 +246,7 @@ svg.rg{overflow:visible}
 .rg .pw{transition:opacity .15s}
 .rg.cheer .L.arm{transform:rotate(96deg)}.rg.cheer .R.arm{transform:rotate(-96deg)}
 .rg[data-rig=animals].cheer .L.arm{transform:rotate(32deg)}.rg[data-rig=animals].cheer .R.arm{transform:rotate(-32deg)}
+.rg[data-rig=balloons].cheer .R.arm{transform:rotate(-60deg)}.rg .lp{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.rg[data-rig=balloons].cheer .lp{transform:rotate(60deg)}
 .rg.think .R.arm{transform:rotate(146deg)}
 .rg .br{animation:rgBr 3.4s ease-in-out var(--d,0s) infinite}
 .rg .hd{animation:rgHd 6.2s ease-in-out var(--d,0s) infinite}
@@ -268,7 +269,7 @@ svg.rg{overflow:visible}
 @keyframes rgEr{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-9deg)}71%{transform:rotate(3deg)}76%{transform:rotate(-4deg)}82%{transform:rotate(0)}}
 @keyframes rgErR{0%,40%,100%{transform:rotate(0)}44%{transform:rotate(9deg)}49%{transform:rotate(-3deg)}54%{transform:rotate(4deg)}60%{transform:rotate(0)}}
 @keyframes rgTl{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(8deg)}}
-@keyframes rgLn{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes rgLn{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
 @keyframes rgWg{50%{transform:scaleX(.8)}}@keyframes rgWgR{50%{transform:scaleX(.8)}}
 @keyframes rgJw{0%,78%,86%,94%,100%{transform:none}82%,90%{transform:translateY(3px)}}
 .opt svg.rg{width:94%;height:94%}.game svg.rg{width:96px;height:96px;margin:-8px 0 -4px;filter:none}
@@ -905,7 +906,7 @@ letters:p=>friendRig(p,{back:j('tl',150,160,p('tail')),mid:ears(p,62,62),face:bl
 count:p=>friendRig(p,{ax:42,mid:j('er L',100,40,p('bob')),top:p('tuft'),face:blush(56,144,122)+eyes(77,123,98,13.5,'#2b6fd0')+laugh(100,116,10)}),
 colors:p=>friendRig(p,{back:j('wg L',50,110,p('wingL'))+j('wg R',150,110,p('wingR')),mid:j('er L',74,52,p('antL'))+j('er R',126,52,p('antR')),face:blush(52,148,122)+eyes(76,124,98,13.5,'#8a3fd6')+grin(100,117,11)}),
 shapes:p=>friendRig(p,{mid:ears(p,50,66),face:blush(50,150,126)+eyes(75,125,100,12.5,'#a3612a')+`<g fill="#fff" fill-opacity=".14" stroke="#4a3b78" stroke-width="3.6"><circle cx="75" cy="101" r="20.5"/><circle cx="125" cy="101" r="20.5"/><path d="M95.500 98Q100 94 104.500 98" fill="none"/></g>`+nose(100,118,.85)+smile(100,123,10.5),top:p('hat')}),
-balloons:p=>friendRig(p,{face:blush(52,148,122,12)+eyes(76,124,98,13.5,'#c2408f')+grin(100,116,10),top:p('curl')}).replace(/(<g class="arm R"[^>]*><g class="sw"[^>]*>)/,`$1${j('ln',170,112,p('loon'))}`),
+balloons:p=>friendRig(p,{face:blush(52,148,122,12)+eyes(76,124,98,13.5,'#c2408f')+grin(100,116,10),top:p('curl')}).replace(/(<g class="arm R"[^>]*><g class="sw"[^>]*>)/,`$1${j('lp',177,146,j('ln',177,146,p('loon')))}`),
 memory:p=>friendRig(p,{ax:40,ay:134,mid:j('er L',100,46,p('leaf')),face:blush(54,146,128)+eyes(77,123,104,13,'#2f8a4a')+laugh(100,121,9.5)}),
 animals:p=>friendRig(p,{ax:48,ay:118,mid:j('er L',100,50,p('crest')),face:blush(54,146,122)+eyes(75,125,96,14,'#12857c')+oh(100,121,6)}),
 cow:p=>plush(p,{head:p('hornL')+p('hornR')+ears(p,52,66)+p('head')+p('tuft')+p('muz')+blush(54,146,98,8)+eyes(75,125,78,10.5,'#6b4a3a')+el(86,112,4,5,'#d9748f')+el(114,112,4,5,'#d9748f')+grin(100,123,9)}),
