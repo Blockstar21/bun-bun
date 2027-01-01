@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Layout check</title>
 <style>body{margin:8px;background:#777;font:13px sans-serif;color:#fff}#o{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}iframe{border:0;background:#fff;display:block}pre{margin:0;white-space:pre-wrap;font-size:11px}</style>
-<div id="o" aria-hidden="true"></div><script>
+<div id="o" aria-hidden="true" inert></div><script>
 // temporary test page: shows one build of the game in several phone sizes
 const P=new URLSearchParams(location.search),V=P.get('v')||'main',sizes=(P.get('s')||'568x232,667x331').split(','),G=(P.get('g')||'home').split(','),lock=P.get('lock'),inset=P.get('inset'),wins=+(P.get('wins')||0),dk=P.get('dark'),rm=P.get('still');
 if(!/^[\w./-]+$/.test(V))throw 1;
@@ -45,7 +45,7 @@ const RAW=`https://raw.githubusercontent.com/blockstar21/bun-bun/${V}/`;const P0
   if(P.get('mood')){const R=D.querySelector('#askArt .rg');if(R)R.setAttribute('class',R.getAttribute('class').replace('happy',P.get('mood')))}
   if(P.get('scroll')){await wait(300);f.contentWindow.scrollTo(0,99999)}
   setTimeout(()=>{const E=D.scrollingElement,bad=[],small=[];
-   D.querySelectorAll('button,.bubble,#askArt svg,.dots i,.pins').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||b.closest('.balloon')||b.classList.contains('balloon')||getComputedStyle(b).visibility==='hidden')return;if(b.closest('main')&&q('.modal.on'))return;const nm=(b.id||b.dataset.v||b.className.baseVal||b.className||'?')+` ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
+   D.querySelectorAll('button,.bubble,#askArt>svg,.dots i,.pins').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||b.closest('.balloon')||b.classList.contains('balloon')||getComputedStyle(b).visibility==='hidden')return;if(b.closest('main')&&q('.modal.on'))return;const nm=(b.id||b.dataset.v||(b.className.baseVal!==undefined?b.className.baseVal:b.className)||'?')+` ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
     if(r.left<-1||r.right>W+1||r.top<-1||r.bottom>H+1)bad.push(nm);if(b.tagName==='BUTTON'&&Math.min(r.width,r.height)<43.5)small.push(nm);
     if(b.scrollWidth>b.clientWidth+1&&b.clientWidth)if(!b.classList.contains('cnt'))bad.push('overflow '+nm)});
    const er=f.contentWindow.__err;if(er.length)bad.push('ERR '+er.slice(0,4).join(' ; '));const sv=JSON.parse(localStorage.getItem('blickie-v1'));const o=q('.opt,.card3,.cnt'),or=o&&o.getBoundingClientRect(),B=[...D.querySelectorAll('.balloon')].map(b=>Math.round(b.getBoundingClientRect().width))[0];
